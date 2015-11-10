@@ -1,48 +1,64 @@
 # Pethesilea Pipeline Example
 ## MeerKAT Simulation 
 
-The user interacts with Penthesilea via a Python interface called *otrera*. Its best to do this tutorial in an ipython terminal.
+In this tutorial I demonstrate how to run a telescope simulation. I'll be simulating a sky model (from NVSS) into a simulated MeerKAT dataset. This type of simulation *pipeline* consists of three parts:
+
+1. Create an empty visibility dataset (a.k.a measurement set; MS). We use the **simms** tool do this
+2. Simulate the sky model into the MS. For this we'll use the MeqTrees based **simulator** tool
+3. Image the MS. Imaging is done using the **imager** tool, available imagers are *casa clean, lwimager, wsclean*
+
 
 ## I/O data management
-Before we start the pipeline we need to decide on the I/O flow of the pipeline. For this example
+Before we start the pipeline we need to decide on the I/O flow of the pipeline. That is, we need to tell the Penthesilea where to find input and where to dump output.
 
+In your working directory (In this tutorial, I'm working in Penthesilea/examples) create an *input* folder (I'm calling mine meerkat-sim-input)
 
-Import the Pipeline class from *otrera*
+```
+mkdir meerkat-sim-input # this does the trick on my linux terminal. You do you
+```
+Then also create an *output* folder
+```
+mkdir meerkat-sim-output
+```
+
+With that sorted out, we enter a python environment (I recommend ipython). All the commands that follow are executed in an python environment. Lets slither away!
+
+## The pipeline
+The user interacts with Penthesilea via a Python interface called *otrera*. We need the *Pipeline class from the *otrera* module. 
 
 ```
 from otrera import Pipeline
 ```
 
-Now define the I/O flow
+Lets create variables pointing to out I/O folders
 
-INPUT is where is where we store all **custom input data** required by the pipeline. In this particular case I have an NVSS sky model placed in this folder.
 ```
-INPUT = "input"
-```
-
-OUTPUT is where all the output will be dumped
-```
+INPUT = "meerkat-sim-input"
 OUTPUT = "output"
 ```
 
-DATA is where the native input data is stored (this will always be at Penthesilea/data)
+The *Pipeline* class has to know where to find some data products (antenna position files for telescopes, etc.). This data is stored on `Penthesilea/data` or `../data` from my working directory
+
 
 ```
 DATA = "../data"
 ```
 
-MSDIR is where Penthesilea will dump all MSs, and/or will expect to find MSs. 
+The measurement set is special I/O product since its often both the input and output product. For this reason it is treated differently. In short, all MSs are stored in their folder. I'll use *msdir*; this folder will be created if it doesn't exist (FYI: same is true for the output folder)
+
 ```
 MSDIR = "msdir"
 ```
 
-Each component of the pipeline requires a configuration file. For this pipeline we will create an empty MS (simms), simulate visibilities into it (simulator), and then image the MS. Below are template configurations for these components. All of these templates are stored in `Penthesilea/data/configs`.
+## Configurations files
+
+Each component of the pipeline requires a configuration file. These are json files which hold the parameters for a given process (e.g imaging parameters for an imager). You can find template configurations for the Penthesilea tools at `Penthesilea/data/configs`. *Pipeline* needs to know this folder
 
 ```
 CONFIGS = "../data/configs"
 ```
 
-and we set them here
+These are templates we'll be needing for this tutorual
 
 ```
 simms_template = "simms_params.json"
@@ -50,7 +66,7 @@ simulator_template = "simulator_params.json"
 imager_template = "imager_params.json"
 ```
 
-Now we create an MS variable. This is the name of MS that will be created and use in the simulation
+Now we create an MS variable. This is the name of MS that will be created and used in the simulation
 
 ```
 MS = "meerkat_simulation_example.ms"
@@ -62,10 +78,10 @@ LSM = "nvss1deg.lsm.html"
 ```
 
 
-We are now ready to start writing the pipeline. First, we create a Pipeline instance, and setup the I/O flow
+We are now ready to start writing the pipeline. First, we create a Pipeline instance.
 
 ```
-pipeline = Pipeline("Simulation Example", CONFIGS, data=DATA, ms_dir=MSDIR)
+pipeline = Pipeline("Simulation Example", configs=CONFIGS, data=DATA, ms_dir=MSDIR)
 ```
 
 * **Step 1**:  Create an empty MS
@@ -124,7 +140,3 @@ Now that we've defined our pipeline, we are set to go!
 ```
 pipeline.run()
 ```
-
-
-
-> Written with [StackEdit](https://stackedit.io/).
