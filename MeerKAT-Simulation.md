@@ -34,7 +34,7 @@ Lets create variables pointing to out I/O folders
 
 ```
 INPUT = "meerkat-sim-input"
-OUTPUT = "output"
+OUTPUT = "meerkat-sim-output"
 ```
 
 The *Pipeline* class has to know where to find some data products (antenna position files for telescopes, etc.). This data is stored on `Penthesilea/data` or `../data` from my working directory
@@ -58,7 +58,7 @@ Each component of the pipeline requires a configuration file. These are json fil
 CONFIGS = "../data/configs"
 ```
 
-These are templates we'll be needing for this tutorual
+These are templates we'll be needing for this tutorial
 
 ```
 simms_template = "simms_params.json"
@@ -84,24 +84,33 @@ We are now ready to start writing the pipeline. First, we create a Pipeline inst
 pipeline = Pipeline("Simulation Example", configs=CONFIGS, data=DATA, ms_dir=MSDIR)
 ```
 
-* **Step 1**:  Create an empty MS
+### Step 1:  Create an empty MS
 We always start from the template config
 ```
 simms_dict = pipeline.readJson(simms_template)
 ```
 Then update the parameters we need to update for our purposes. ** You should have a look at all the configuration files to get an idea of what is available**
 ```
+simms_dict["telescope"] = "meerkat"
 simms_dict["msname"] = MS
 simms_dict["synthesis"] = 2
 ```
-Now that we have configure this step, we add into the pipeline.
+
+Now that we have configured this step, we add it to the pipeline.
+
 ```
 pipeline.add("ares/simms", "simms_example", simms_dict, input=INPUT,
               output=OUTPUT, label="Creating MS")
 ```
 
-* **Step 2**: Simulate visibilities into the MS
+In the above function call:
+* **ares/simms** is the Docker *executor* image that has the *simms* script to be executed
+* **simms_example** is the name of the container that will perform the execution
+* **simms_dict** is holds the parameters for the MS that will be created.
+
+### Step 2: Simulate visibilities into the MS
 Same drill as before
+
 ```
 simulator_dict = pipeline.readJson(simulator_template)
 simulator_dict["msname"] = MS
@@ -109,14 +118,14 @@ simulator_dict["skymodel"] = LSM
 pipeline.add("ares/simulator", "simulator_example", simulator_dict, input=INPUT, output=OUTPUT, label="Simulating visibilities")
 ```
 
-* **Step 3**: Image the MS
+### Step 3: Image the MS
 Now that we've created our MS and simulated our sky into it, we can image image it. 
 
 ```
 imager_dict = pipeline.readJson(imager_template)
 ```
 
-To make things a bit more interesting, let image it with three different uv-weighting (Briggs, robust=-2 (eqv. uniform), 0, 2(eqv. natural))
+To make things a bit more interesting, lets image it with three different uv-weighting (Briggs, robust=-2 (eqv. uniform), 0, 2(eqv. natural))
 
 
 ```
@@ -135,7 +144,7 @@ for i, robust in enumerate(briggs_robust):
                  label="Imaging MS, robust=%f"%robust)
 ```
 
-Now that we've defined our pipeline, we are set to go!
+With the pipeline, we are set to go!
 
 ```
 pipeline.run()
