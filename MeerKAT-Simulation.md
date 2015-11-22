@@ -28,6 +28,7 @@ The user interacts with Penthesilea via a Python interface called *otrera*. We n
 
 ```
 from otrera import Pipeline
+import penthesilea
 ```
 
 Lets create variables pointing to out I/O folders
@@ -41,7 +42,7 @@ The *Pipeline* class has to know where to find some data products (antenna posit
 
 
 ```
-DATA = "../data"
+DATA = penthesilea.PENTHESILEA_DATA
 ```
 
 The measurement set is special I/O product since its often both the input and output product. For this reason it is treated differently. In short, all MSs are stored in their folder. I'll use *msdir*; this folder will be created if it doesn't exist (FYI: same is true for the output folder)
@@ -55,7 +56,7 @@ MSDIR = "msdir"
 Each component of the pipeline requires a configuration file. These are json files which hold the parameters for a given process (e.g imaging parameters for an imager). You can find template configurations for the Penthesilea tools at `Penthesilea/data/configs`. *Pipeline* needs to know this folder
 
 ```
-CONFIGS = "../data/configs"
+CONFIGS = penthesilea.PENTHESILEA_CONFIG_TEMPLATES
 ```
 
 These are templates we'll be needing for this tutorial
@@ -130,6 +131,7 @@ To make things a bit more interesting, lets image it with three different uv-wei
 
 ```
 imager_dict["weight"] = "briggs"
+imager_dict["clean_iterations"] = 1000
 briggs_robust = 2,0,-2
 prefix = imager_dict["imageprefix"]
 ```
