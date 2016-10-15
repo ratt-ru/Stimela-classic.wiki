@@ -1,5 +1,5 @@
-### [[Home]]  
-### [[Installation]]  
-### [[Examples]] 
+**[[Home]]**  
+**[[Installation]]**  
+**[[Examples]]**
 - [[MeerKAT Simulation]]
 - [[VLA Data Reduction]]
