@@ -1,5 +1,3 @@
-## MeerKAT Simulation 
-
 Here we show the  *stimela* package can be used to write a simulation pipeline. The aim of the pipeline is to simulate a MeerKAT observation, and then image the simulated data. 
 
 Create and open a Python file using your preferred text editor (my file is named *simulation_pipeline.py*). First, import the stimela package.
