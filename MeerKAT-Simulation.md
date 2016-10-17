@@ -3,7 +3,7 @@ Here we show the  *stimela* package can be used to write a simulation pipeline. 
 Create and open a Python file using your preferred text editor (my file is named *simulation_pipeline.py*). First, import the stimela package.
 
 ```
-import package
+import stimela
 ```
 
 Next, we define the I/O flow of the pipeline. That is, the input and output directories and files. The pipeline will expect to find all input products in *INPUT* and all will dump all the output products to *OUTPUT*. Note that the I/O flow for each task (container) can be defined/modified at the stage when any given task is added to the  *Recipe* instance, it is good practice to define I/O flow globally.
