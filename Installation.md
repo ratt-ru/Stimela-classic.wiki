@@ -1,3 +1,7 @@
+## Requires
+- Python
+- [Docker](https://www.docker.com/products/overview)
+
 ### **Step 1**: Install stimela
 ```
 pip install stimela
