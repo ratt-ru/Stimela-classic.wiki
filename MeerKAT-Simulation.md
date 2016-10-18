@@ -60,6 +60,8 @@ executor container.
     output=OUTPUT,
     label="Create empty MS")	# Task label. For logging purposes
 ```
+The MeerKAT antenna layout as well as the *uv*-coverage of the simulated simulated observation are shown below
+![meerkat](https://github.com/SpheMakh/Stimela/blob/master/docs/images/meerkat-layout.png)
 
 The next step is to generate simulated visibilities from the sky model. We use the *simulator* executor image, which uses MeqTrees, to achieve this.
 
