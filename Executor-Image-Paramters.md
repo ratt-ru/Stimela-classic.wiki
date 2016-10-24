@@ -53,11 +53,11 @@ There are various imaging tools available through stimela; casa (the casa clean 
 - **column**: MS column to image
 - **npix**:  Size of output image in pixels
 - **cellsize**: Pixel size
-- **weight**: $uv$-weighting scheme to use
+- **weight**: *uv*-weighting scheme to use
 - **robust**: Robust parameter if Briggs using Briggs weighting
 - **stokes** : Polarization
 
-All of these parameters will be mapped to the appropriate imager specific options. Imaging options not listed above must specified using the parameters known by the imaging tool that user is using. For example, use **nwlayers** to specify the number of $w$-layers when using the wsclean imager.
+All of these parameters will be mapped to the appropriate imager specific options. Imaging options not listed above must specified using the parameters known by the imaging tool that user is using. For example, use **nwlayers** to specify the number of *w*-layers when using the wsclean imager.
 
 
 
