@@ -5,7 +5,7 @@
 ### **Step 1**: Install stimela
 - **system wide install**
 ```
-$ pip install stimela
+$ pip install stimela (broken for now)
 ```
 or
 ```
@@ -14,7 +14,7 @@ $ pip install git+git://github.com/sphemakh/Stimela
 - **Specific user**
 
 ```
-$ pip install --user stimela
+$ pip install --user stimela (broken for now)
 ```
 or 
 ```
