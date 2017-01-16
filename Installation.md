@@ -3,20 +3,9 @@
 - [Docker](https://www.docker.com/products/overview)
 
 ### **Step 1**: Install stimela
-- **system wide install**
-```
-$ pip install stimela (broken for now)
-```
-or
-```
-$ pip install git+git://github.com/sphemakh/Stimela
-```
-- **Specific user**
 
-```
-$ pip install --user stimela (broken for now)
-```
-or 
+A system wide installation can be tricky since Docker causes all (RW) mounted volumes to be owned by root, which leads to output products being owned by root. As workaround I associate CAB images to specific users, which makes a system wide installation tricky.
+
 ```
 $ pip install --user git+git://github.com/sphemakh/Stimela
 ```
