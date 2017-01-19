@@ -87,14 +87,13 @@ Finally, we image the data. To make things more interesting, let us image the da
     "msname"	=	MSNAME,
     "npix"	= 	2048,
     "cellsize"	=	2 # in arcseconds,
-    "weight"	=	"briggs"
     "column"	=	"CORRECTED_DATA",
     "clean_iterations"	=	3000,
  }
  
  for robust in -2,0,2:
  
-    imager_params["robust"] = robust
+    imager_params["weight"] = "briggs %f"%robust
     image_params["prefix"] = "%s-%d"%(prefix, robust)
     
     
