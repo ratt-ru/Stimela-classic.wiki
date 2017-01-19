@@ -108,13 +108,13 @@ Finally, we image the data. To make things more interesting, let us image the da
 With our recipe fully described, we now execute it.
 
 ```
- recipe.start()
+ recipe.run()
 ```
 
-Also, one can also run manually giving those steps to the `Recipe.start()` function via the *steps* argument. For example, to only create an empty MS (step 1), and then generate simulated visibilities (step 2) one would run
+Also, one can also run manually giving those steps to the `Recipe.run()` function via the *steps* argument. For example, to only create an empty MS (step 1), and then generate simulated visibilities (step 2) one would run
 
 ```
- recipe.start(steps=[1, 2])
+ recipe.run(steps=[1, 2])
 ```
 
 The script can then be executed on command line as
