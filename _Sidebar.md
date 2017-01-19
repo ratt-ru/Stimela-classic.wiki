@@ -1,6 +1,6 @@
 **[[Home]]**  
 **[[Installation]]**  
-**[[Executor Image Parameters]]**
+**[[Executor Images (a.k.a Cabs)]]**  
 **[[Examples]]**
 - [[MeerKAT Simulation]]
 - [[VLA Data Reduction]]
