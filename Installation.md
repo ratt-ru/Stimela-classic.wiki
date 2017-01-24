@@ -8,7 +8,7 @@ A system wide installation can be tricky since Docker causes all (RW) mounted vo
 
 For the latest release
 ```
-$ pip install stimela
+$ pip install stimela --user
 ```
 
 or, the development version (not recommended)
