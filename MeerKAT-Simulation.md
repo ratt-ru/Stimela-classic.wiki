@@ -44,13 +44,13 @@ executor container.
 
 ```
  simms_params = {
-    "msname"	=	MSNAME,
-    "telescope"	= 	"meerkat",
-    "synthesis"	=	4 # Synthesis time in seconds
-    "intergration"	=	5 # integration time in seconds
-    "freq0"		=	"1400MHz" # Start frequency
-    "dfreq"		=	"1MHz",
-    "nchan"		=	10,
+    "msname"       :	MSNAME,
+    "telescope"	   : 	"meerkat",
+    "synthesis"	   :	4 # Synthesis time in seconds
+    "intergration" :	5 # integration time in seconds
+    "freq0"        :	"1400MHz" # Start frequency
+    "dfreq"        :   	"1MHz",
+    "nchan"        :	10,
  }
  
  recipe.add("cab/simms",	# this is the full name of the executor image
@@ -67,9 +67,9 @@ The next step is to generate simulated visibilities from the sky model. We use t
 
 ```
  simulator_params = {
-    "msname"	=	MSNAME,
-    "skymodel"	= 	SKYMODEL,
-    "column"	=	"CORRECTED_DATA",
+    "msname"	:	MSNAME,
+    "skymodel"	: 	SKYMODEL,
+    "column"	:	"CORRECTED_DATA",
  }
  
  recipe.add("cab/simulator",
@@ -84,11 +84,11 @@ Finally, we image the data. To make things more interesting, let us image the da
 
 ```
  imager_params = {
-    "msname"	=	MSNAME,
-    "npix"	= 	2048,
-    "cellsize"	=	2 # in arcseconds,
-    "column"	=	"CORRECTED_DATA",
-    "clean_iterations"	=	3000,
+    "msname"	:	MSNAME,
+    "npix"	: 	2048,
+    "cellsize"	:	2 # in arcseconds,
+    "column"	:	"CORRECTED_DATA",
+    "clean_iterations"	:	3000,
  }
  
  for robust in -2,0,2:
