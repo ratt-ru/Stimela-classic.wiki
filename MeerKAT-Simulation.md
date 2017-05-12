@@ -47,7 +47,7 @@ executor container.
     "msname"       :	MSNAME,
     "telescope"	   : 	"meerkat",
     "synthesis"	   :	4 # Synthesis time in seconds
-    "intergration" :	5 # integration time in seconds
+    "dtime" :	5 # integration time in seconds
     "freq0"        :	"1400MHz" # Start frequency
     "dfreq"        :   	"1MHz",
     "nchan"        :	10,
