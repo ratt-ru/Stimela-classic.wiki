@@ -22,7 +22,7 @@ export PATH=$HOME/.local/bin:$PATH
 export PYTHONPATH=$HOME/.local/lib/python2.7/site-packages:$PYTHONPATH
 ```
 
-or (virtual environment)
+or (virtual environment; **recommended**)
 
 ```
 $ mkdir stimela_venv
