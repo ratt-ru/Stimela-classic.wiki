@@ -46,7 +46,7 @@ executor container.
  simms_params = {
     "msname"       :	MSNAME,
     "telescope"	   : 	"meerkat",
-    "synthesis"	   :	4 # Synthesis time in seconds
+    "synthesis"	   :	4 # Synthesis time in Hours
     "dtime" :	5 # integration time in seconds
     "freq0"        :	"1400MHz" # Start frequency
     "dfreq"        :   	"1MHz",
