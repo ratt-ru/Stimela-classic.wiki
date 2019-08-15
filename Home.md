@@ -1,16 +1,24 @@
 ## Overview
 
-*stimela* (Stimela is the IsiZulu word for a train) is a platform independent radio interferometry scripting framework based on [Docker](www.docker.info) and Python. In this framework, radio interferometry related tasks such as imaging, calibration and data synthesis are executed in *Docker* containers. In fact, within this framework the packages that perform these tasks are Python modules. Much like Oleg Smirnov's [pyxis](https://github.com/ska-sa/pyxis) package, *stimela* does not do any data processing, synthesis or analysis but merely offers a simple interface to packages that perform these tasks. However, unlike pyxis which requires multiple radio astronomy packages to be working on the same system,  *stimela* only requires Docker and Python. 
+*stimela* (Stimela is the IsiZulu word for a train) is a platform independent radio interferometry scripting framework based on Python and the containerization technologies that now comes standard with all major Linux distributions. We currently support the following containerization platforms:
+* [Docker](www.docker.info) 
+* [Singularity](https://sylabs.io/docs/#singularity)
+* [uDocker](https://indigo-dc.gitbooks.io/udocker/content/)
 
-The aim of *stimela* is to provide a user friendly and modular scripting environment that gives general users easy access to novel radio interferometry calibration, imaging, and synthesis packages.
+In this framework, radio interferometry related tasks such as imaging, calibration and data synthesis are executed in  containers. In fact, within this framework the packages that perform these tasks are Python modules. *Stimela* does not do any data processing, synthesis or analysis but offers a unified Pythonic interface to packages that perform these tasks.
+
+The primary aims of *Stimela* is to provide the following services to the Radio Astronomy community:
+ 1. A user friendly and modular scripting environment that gives general users easy access to novel radio interferometry calibration, imaging, and synthesis packages. 
+ 2. Simplified installation and production deployment. All the software available to the *Stimela* user is prebuild and available on [Docker Hub](https://hub.docker.com/u/stimela)
+
+Another great benefit to this deployment model is that the production environment is fixed. We firmly believe in reproducibility of scientific results. This almost always includes the black box software products that were used to do preprocessing, calibration and analysis. The versions of the interfaced software products is fixed for a particular release version of *Stimela*.  This means you can roll back and forward with ease and ensures that your original production environment is always verbatim with that used for your original reduction work.
 
 ## Architecture
-
-*stimela* is centred around two sets of Docker images, i) base images, which have the required software tools installed in them, and ii) very light weight executor images (a.k.a cab images) based on the base images, these perform radio interferometry related tasks like imaging, data synthesis, and calibration. The base images can either be built locally (on the host machine) or pulled from Docker hub, and the executor mages are built locally.
+*Stimela* is centred around two sets of images, i) base images, which have the required software tools installed in them, and ii) very light weight executor images (a.k.a cab images) based on the base images, these perform radio interferometry related tasks like imaging, data synthesis, and calibration. The base images can either be built locally (on the host machine) or pulled from Docker hub, and the executor mages are built locally.
 
 ### Base images
 
-Base images are a suite of Docker images which have various radio astronomy related packages, including data synthesis and calibration packages such as CASA and MeqTrees, and imaging packages such as lwimager and wsclean.  Base images are maintained by the {\tt Radio Astro} project on the [Docker hub](https://hub.docker.com/u/radioastro), but any Docker image can be used as a base image. These are some of the available base images:
+Base images are a suite of Docker images which have various radio astronomy related packages, including data synthesis and calibration packages such as CASA and MeqTrees, and imaging packages such as lwimager and wsclean. Most base images are maintained by us on [Docker hub](https://hub.docker.com/u/stimela), but any Docker image can be used as a base image. These are some of the available base images:
 
 - stimela/[meqtrees](http://meqtrees.net)   - MeqTrees calibration/simulation tool
 - stimela/[lwimager](https://github.com/casacore/casarest)   - Uses the casarest based lwimager tool for imaging and deconvolution
