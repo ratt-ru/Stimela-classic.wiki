@@ -2,8 +2,8 @@
 - Python
 And any of the following technologies:
 - Minimalist (Python-only), pre-bundled with Stimela: [uDocker](https://indigo-dc.gitbooks.io/udocker/content/)
-- [Docker](https://www.docker.com/products/overview)
-- [Singularity](https://sylabs.io/docs/#singularity)
+- or optionally [Docker](https://www.docker.com/products/overview)
+- or optionally [Singularity](https://sylabs.io/docs/#singularity)
 
 ### **Step 1**: Install stimela
 For the latest release
