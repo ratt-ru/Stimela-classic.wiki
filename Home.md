@@ -41,7 +41,7 @@ These images are generally pre-loaded with Python scripts that perform a specifi
 - cab/casa_{clean, gaincal, bandpass, etc.}
 - cab/ddfacet
 - cab/cubical
-- cat/tricolour (Tricolour)
+- cab/tricolour (Tricolour)
 
 Get help on any of these cabs by running : `stimela cabs -i <cab name>`   
 **Example**
