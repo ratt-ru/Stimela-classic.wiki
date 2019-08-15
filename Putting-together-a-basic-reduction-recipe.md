@@ -3,7 +3,7 @@ The alphabet soup that makes up a standard *stimela* environment are the followi
  * [m]sdir folder, your in-place databases, such as [Measurement Set](https://casa.nrao.edu/Memos/229.html) files lives in this folder
  * [o]utput folder, output products for your recipe
  * [r]ecipe, your (standard) Python 2.7 or 3.x script that defines the sequence of steps necessary to achieve your science objective.
- * [c]ab, individual tasks from which a recipe is composed
+ * [c]ab, individual tasks from which a recipe is composed. You can always get help for the parameters of your cab by looking up [[Available parameters for a execution task (cab)]]
 
 Or **IMORC**
 
