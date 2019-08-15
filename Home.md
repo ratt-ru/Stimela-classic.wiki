@@ -10,7 +10,7 @@ The aim of *stimela* is to provide a user friendly and modular scripting environ
 
 ### Base images
 
-Base images are a suite of Docker images which have various radio astronomy related packages, including data synthesis and calibration packages such as CASA and MeqTrees, and imaging packages such as lwimager and wsclean.  Base images are maintained by the {\tt Radio Astro} project on the [Docker hub](https://hub.docker.com/u/radioastro), but any Docker image can be used as a base image. These are the available base images:
+Base images are a suite of Docker images which have various radio astronomy related packages, including data synthesis and calibration packages such as CASA and MeqTrees, and imaging packages such as lwimager and wsclean.  Base images are maintained by the {\tt Radio Astro} project on the [Docker hub](https://hub.docker.com/u/radioastro), but any Docker image can be used as a base image. These are some of the available base images:
 
 - stimela/[meqtrees](http://meqtrees.net)   - MeqTrees calibration/simulation tool
 - stimela/[lwimager](https://github.com/casacore/casarest)   - Uses the casarest based lwimager tool for imaging and deconvolution
@@ -23,8 +23,8 @@ Base images are a suite of Docker images which have various radio astronomy rela
 - stimela/[sourcery](https://github.com/radio-astro/sourcery)   - Source finding and source characterisation tool 
 - stimela/[msutils](https://github.com/SpheMakh/msutils)    - Convenience functions for manipulating MSs 
 
-### Executor images (a.k.a cab images)
-These Docker images are generally pre-loaded with Python scripts that perform a specified task (e.g calibrating a visibility dataset). A *stimela cab*  image takes some input as well a set of instructions, performs some task, then returns the output. 
+### Executors (a.k.a 'cabs')
+These images are generally pre-loaded with Python scripts that perform a specified task (e.g calibrating a visibility dataset). A *stimela cab*  image takes some input as well a set of instructions, performs some task, then returns the output. The following are examples of available tasks: 
 
 - cab/simms     
 - cab/simulator     
@@ -36,9 +36,12 @@ These Docker images are generally pre-loaded with Python scripts that perform a 
 - cab/tigger_tag
 - cab/specfit
 - cab/sourcery
-- cab/autoflagger
+- cab/autoflagger (AOFlagger)
 - cab/flagms
 - cab/casa_{clean, gaincal, bandpass, etc.}
+- cab/ddfacet
+- cab/cubical
+- cat/tricolour (Tricolour)
 
 Get help on any of these cabs by running : `stimela cabs -i <cab name>`   
 **Example**
@@ -77,3 +80,4 @@ Parameters:
   Default      3
  
 ```
+We make every effort to ensure up to date list of options matching that of a native shell experience. If you find missing options please open a ticket on the tracker (or better yet update the relevant parameters.json file in cargo/cab/[cabname]/parameters.json and open a pull request!)
