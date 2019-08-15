@@ -29,7 +29,7 @@ $ pip install stimela
 ### **Step 2**: Pull base images
 
 ```
-$ stimela pull
+$ stimela pull -d
 ```
 
 ### **Step 3**: Build executor images
