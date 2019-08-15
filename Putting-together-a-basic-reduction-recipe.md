@@ -4,6 +4,7 @@ The alphabet soup that makes up a standard *stimela* environment are the followi
  * [o]utput folder, output products for your recipe
  * [r]ecipe, your (standard) Python 2.7 or 3.x script that defines the sequence of steps necessary to achieve your science objective.
  * [c]ab, individual tasks from which a recipe is composed
+
 Or **IMORC**
 
 To see how we put it all together lets start in a clean directory
@@ -315,3 +316,4 @@ INFO:STIMELA:Saving pipeline information in .last_simulation_example.json
 2019-08-15 15:21:45,039 - STIMELA - INFO - Recipe executed successfully
 INFO:STIMELA:Recipe executed successfully
 ```
+Happy **IMORC**'ing!
