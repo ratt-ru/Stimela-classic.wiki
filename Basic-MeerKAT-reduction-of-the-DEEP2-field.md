@@ -199,3 +199,94 @@ To get a better understanding of the layout of the array and the associated uv t
  28     "plot subarray uv coverage"
  29 ]
 ```
+# Backing up / restoring original flags
+Working with the measurement set format typically involves in place calibration and flagging procedures. Hence the FLAG column is likely the easiest column to mess up in an interactive run. To ensure that we can always go back to raw data we will create a flag set called "legacy". The backup step needs to be run once and then commented out of the steps in subsequent runs. You can always restore the flags to their pristine version by running ```restore original flags```.
+```
+...
+ 24 recipe.add("cab/casa_flagmanager", "backup_original_flags", {
+ 25     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 26     "mode": "save",
+ 27     "versionname": "legacy",
+ 28 }, input=INPUT, output=OUTPUT, label="backup original flags")
+ 29 recipe.add("cab/casa_flagmanager", "restore_original_flags", {
+ 30     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 31     "mode": "restore",
+ 32     "versionname": "legacy",
+ 33 }, input=INPUT, output=OUTPUT, label="restore original flags")
+ 34
+ 35 STEPS = [
+ 36 #    "view obs info",
+ 37 #    "plot subarray ants",
+ 38 #    "plot subarray uv coverage",
+ 39 "backup original flags",
+ 40 "restore original flags",
+ 41 ]
+```
+You should be met with a log along the lines of the following:
+```
+2019-08-19 10:35:27     INFO    ::casa  CASA Version 5.4.1-31
+--> CrashReporter initialized.
+2019-08-19 10:35:28     INFO    flagmanager::::
+2019-08-19 10:35:28     INFO    flagmanager::::+        ##########################################
+2019-08-19 10:35:28     INFO    flagmanager::::+        ##### Begin Task: flagmanager        #####
+2019-08-19 10:35:28     INFO    flagmanager:::: flagmanager(vis="/home/bhugo/msdir/1491291289.1ghz.1.1ghz.4hrs.ms",mode="restore",versionname="legacy",oldname="",comment="",
+2019-08-19 10:35:28     INFO    flagmanager::::+                merge="replace")
+2019-08-19 10:35:28     INFO    flagmanager::AgentFlagger::open Table type is Measurement Set
+2019-08-19 10:35:28     INFO    flagmanager:::: Restore flagversions legacy
+2019-08-19 10:35:28     INFO    flagmanager:::: ##### End Task: flagmanager          #####
+2019-08-19 10:35:28     INFO    flagmanager::::+        ##########################################
+
+2019-08-19 12:35:32,128 - STIMELA - INFO - Container [restore_original_flags-140086412236528156621090591] has executed successfully
+INFO:STIMELA:Container [restore_original_flags-140086412236528156621090591] has executed successfully
+2019-08-19 12:35:32,129 - STIMELA - INFO - Runtime was 0:00:07.063757.
+INFO:STIMELA:Runtime was 0:00:07.063757.
+2019-08-19 12:35:32,162 - STIMELA - INFO - Container restore_original_flags-140086412236528156621090591 has been stopped.
+INFO:STIMELA:Container restore_original_flags-140086412236528156621090591 has been stopped.
+Running: docker rm restore_original_flags-140086412236528156621090591
+restore_original_flags-140086412236528156621090591
+
+2019-08-19 12:35:33,195 - STIMELA - INFO - Saving pipeline information in .last_meerkat_ar1.5_deep2_reduction.json
+INFO:STIMELA:Saving pipeline information in .last_meerkat_ar1.5_deep2_reduction.json
+2019-08-19 12:35:33,196 - STIMELA - INFO - Recipe executed successfully
+INFO:STIMELA:Recipe executed successfully
+```
+# Flagging and inspection
+The auto correlation products are not needed for either basic calibration or imaging so lets go ahead and flag them out. Set autocorr to “True” and set field to “” as follows:
+```
+...
+ 34 recipe.add("cab/casa_flagdata", "flag_autos", {
+ 35     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 36     "mode": "manual",
+ 37     "autocorr": True,
+ 38 }, input=INPUT, output=OUTPUT, label="flag autocorrelation products")
+ 39
+ 40 STEPS = [
+ 41 #    "view obs info",
+ 42 #    "plot subarray ants",
+ 43 #    "plot subarray uv coverage",
+ 44 #####"backup original flags",
+ 45 #"restore original flags",
+ 46 "flag autocorrelation products",
+ 47 ]
+```
+
+The log should look something like the following:
+```
+2019-08-19 10:40:57     INFO    FlagMSHandler:: Chunk = 57 [progress: 94%], Observation = 0, Array = 0, Scan = 59, Field = 1 (0252-712), Spw = 0, Channels = 119, Corrs = [ XX YY ], Total
+2019-08-19 10:40:57     INFO    FlagMSHandler:: ------------------------------------------------------------------------------------
+2019-08-19 10:40:57     INFO    FlagMSHandler:: Chunk = 58 [progress: 96%], Observation = 0, Array = 0, Scan = 60, Field = 2 (DEEP_2), Spw = 0, Channels = 119, Corrs = [ XX YY ], Total R
+2019-08-19 10:40:57     INFO    FlagMSHandler:: ------------------------------------------------------------------------------------
+2019-08-19 10:40:57     INFO    FlagMSHandler:: Chunk = 59 [progress: 97%], Observation = 0, Array = 0, Scan = 61, Field = 1 (0252-712), Spw = 0, Channels = 119, Corrs = [ XX YY ], Total
+2019-08-19 10:40:57     INFO    FlagMSHandler:: ------------------------------------------------------------------------------------
+2019-08-19 10:40:57     INFO    FlagMSHandler:: Chunk = 60 [progress: 99%], Observation = 0, Array = 0, Scan = 62, Field = 2 (DEEP_2), Spw = 0, Channels = 119, Corrs = [ XX YY ], Total R
+2019-08-19 10:40:57     INFO    FlagMSHandler:: ------------------------------------------------------------------------------------
+2019-08-19 10:40:57     INFO    FlagMSHandler:: Chunk = 61 [progress: 100%], Observation = 0, Array = 0, Scan = 63, Field = 1 (0252-712), Spw = 0, Channels = 119, Corrs = [ XX YY ], Tota
+2019-08-19 10:40:57     INFO    FlagMSHandler::nextChunk        ====================================================================================
+2019-08-19 10:40:57     INFO    AgentFlagger::run       => Writing flags to the MS
+2019-08-19 10:40:57     INFO    flagdata::::    CASA Version 5.4.1-31
+2019-08-19 10:40:57     INFO    flagdata::::
+2019-08-19 10:41:02     INFO    flagdata::::    ##### End Task: flagdata             #####
+2019-08-19 10:41:02     INFO    flagdata::::+   ##########################################
+```
+
+This dataset is quite small so lets eyeball the data using the visualization task “plotms” to see if we can spot problems. Lets plot the raw amplitudes of the visibilities as a function of frequency and colourise by field to get a first glance of any issues:
