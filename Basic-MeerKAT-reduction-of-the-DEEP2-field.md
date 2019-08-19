@@ -914,3 +914,69 @@ A good calibrator source is unresolved source with some flux c. Its visibilities
 ![ReIm prior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0408-65.png)
 
 ![ReIm posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_post_cal_Field0408-65.png)
+
+# Imaging
+For imaging we will invert the measurements taken of the target field using the Fast Fourier Transform. There exists an approximate Fourier relation between the measurements taken by an interferometer and the brightness distribution being observed. This yields an image of the brightness distribution convolved with the response of the interferometer. 
+We will use the *WSClean* task to image and deconvolve the DEEP_2 field.
+
+MeerKAT has 8km baselines. One of the most important relations in imaging is the critical sampling criterion (see chapter 5 of the [Rhodes Radio Astronomy Techniques and Technologies eBook](https://github.com/ratt-ru/fundamentals_of_interferometry))
+
+![sampling criterion](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/sampling_criterion.png)
+
+For MeerKAT we can use values around 1.653arcsec. This will place a few pixels across the PSF response of the interferometer for any frequency in L-Band. At 1GHz the first null of the antenna response is just under 2 degrees. This will set the limit of our field of view (nothing prevents you from imaging out into the first sidelobe and beyond, but it becomes more expensive computationally and memory-wise to do so – in this regime directional dependent calibration artefacts starts dominating the image as well). 
+
+The array is currently dominated by short baselines we should down weigh the core of the telescope so that the spatial frequencies enjoy “more uniform” sampling. For this we use uniform (visibility weighted by the neighbourhood sample count) weighting. This is the default for this imaging software. Lets deconvolve the image deeply by setting the number of clean components to 20000. 
+
+We will be making a widefield image because the measurements will not all lie on the same plane. Take note that this is true for any array with non-East-West baselines, even if the array layout itself is perfectly flat!  Take care to peruse these parameters, since the imaging job will take slightly longer to run. 
+```
+...
+321 
+322 recipe.add("cab/wsclean", "image_1gc_target", {
+323     "msname": "1491291289.1ghz.1.1ghz.4hrs.ms",
+324     "datacolumn": "CORRECTED_DATA",
+325     "join-channels": True,
+326     "channels-out": 7,
+327     "size": [4096, 4096],
+328     "scale": "1.653asec",
+329     "mgain": 0.8,
+330     "gain": 0.1,
+331     "niter": 20000,
+332     "name": "DEEP2_1GC",
+333     "field": 2,
+334 }, input=INPUT, output=OUTPUT, label="image target after transfer calibration") 
+335 
+336 STEPS = [
+337 #    "view obs info",
+338 #    "plot subarray ants",
+339 #    "plot subarray uv coverage",
+340 #####"backup original flags",
+341 #    "restore original flags",
+342 #    "flag autocorrelation products",
+343 #    "plot raw ampfreq before flagging",
+344 #    "plot raw ampuvdist before flagging",
+345 #    "autoflag rfi calibrators",
+346 #    "autoflag rfi target",
+347 #    "plot raw ampfreq after flagging",
+348 #    "plot raw ampuvdist after flagging",
+349 #    "plot raw ampphase after flagging",
+350 #    "plot raw amptime after flagging",
+351 #    "clear calibration",
+352 #    "calibrate delays",
+353 #    "plot delays",
+354 #    "set flux model",
+355 #    "calibrate bandpass",
+356 #    "plot bandpass",
+357 #    "calibrate gains",
+358 #    "fluxscale gains",
+359 #    "plot gains",
+360 #    "apply calibration",
+361 #    "autoflag rfi calibrators",
+362 #    "autoflag rfi target",
+363 #    "plot corrected ampphase after calibration",
+364 #    "plot corrected re/im before calibration",
+365 #    "plot corrected re/im after calibration",
+366      "image target after transfer calibration"
+367 ]
+```
+
+![deep2 1gc](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/crosscalibrated_deep2.png)
