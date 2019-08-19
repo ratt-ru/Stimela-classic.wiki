@@ -980,3 +980,5 @@ We will be making a widefield image because the measurements will not all lie on
 ```
 
 ![deep2 1gc](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/crosscalibrated_deep2.png)
+
+This concludes this tutorial on MeerKAT cross-calibration. **However, this is not the end - as you can see there are still significant artefacts remaining in this image. We typically need to iteratively improve the calibration by constructing a model of the field and calibrating telescope phase (primarily) in a process known as self-calibration (or "2GC calibration").**
