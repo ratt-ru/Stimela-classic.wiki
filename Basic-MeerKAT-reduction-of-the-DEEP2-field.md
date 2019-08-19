@@ -776,13 +776,141 @@ The gains appear to be relatively smooth. Things to watch out for are significan
 ![Gain amp for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/gains.png-gain-amp.png)
 ![Gain phase for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/gains.png-gain-ph.png)
 
-## Gain application and calibration quality checks
+## Gain application and final calibration quality checks
 Thus far our calibration has worked out as planned - the data is flagged to a reasonable extent and all of the calibration solutions are relatively smooth in time and frequency. Before cracking the bubbly and calling it a day we should check the quality of our calibration by inspecting the corrected data. Go ahead and apply the calibration solutions and by doing so, transfer the solutions onto the target field:
 ```
 ...
-
-
+236 recipe.add("cab/casa47_applycal", "apply_calibration", {
+237     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+238     "field": "0252-712,0408-65,DEEP_2",
+239     "gaintable": ['1491291289.K0:output', '1491291289.B0:output',
+240                   '1491291289.F0:output'],
+241     "interp": ['linear', 'nearest', 'linear'],
+242 }, input=INPUT, output=OUTPUT, label="apply calibration")
+243 recipe.add('cab/tricolour', "autoflag_rfi",
+244 {       
+245         "ms"                  : "1491291289.1ghz.1.1ghz.4hrs.ms",
+246         "data-column"         : "CORRECTED_DATA",
+247         "window-backend"      : 'numpy',
+248         "flagging-strategy"   : "total_power",
+249         "field-names"         : "0408-65,0252-712",
+250         "config"              : "high_tol.yaml"
+251 },
+252 input=INPUT, output=OUTPUT, label="autoflag rfi calibrators round 2")
+253 recipe.add('cab/tricolour', "autoflag_rfi",
+254 {       
+255         "ms"                  : "1491291289.1ghz.1.1ghz.4hrs.ms",
+256         "data-column"         : "CORRECTED_DATA",
+257         "window-backend"      : 'numpy',
+258         "flagging-strategy"   : "polarisation",
+259         "field-names"         : "DEEP_2"
+260 },
+261 input=INPUT, output=OUTPUT, label="autoflag rfi target round 2")
+262 
+263 recipe.add("cab/casa_plotms", "plot_ampphase_post", {
+264     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+265     "plotfile": "amp_phase_post_cal",
+266     "exprange": "all",
+267     "expformat": "png",
+268     "showgui": False,
+269     "xaxis": "phase",
+270     "yaxis": "amplitude",
+271     "xdatacolumn": "corrected",
+272     "ydatacolumn": "corrected",
+273     "selectdata": True,
+274     "field": "0408-65,0252-712",
+275     "correlation": "XX,YY",
+276     "iteraxis": "field",
+277     "coloraxis": "scan",
+278     "showmajorgrid": True,
+279     "showminorgrid": False,
+280     "overwrite": True,
+281 }, input=INPUT, output=OUTPUT, label="plot corrected ampphase after calibration")
+282 recipe.add("cab/casa_plotms", "plot_reim_prior", {
+283     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+284     "plotfile": "re_im_pre_cal",
+285     "exprange": "all",
+286     "expformat": "png",
+287     "showgui": False,
+288     "xaxis": "real",
+289     "yaxis": "imaginary",
+290     "xdatacolumn": "data",
+291     "ydatacolumn": "data",
+292     "selectdata": True,
+293     "field": "0408-65,0252-712",
+294     "correlation": "XX,YY",
+295     "iteraxis": "field",
+296     "coloraxis": "scan",
+297     "showmajorgrid": True,
+298     "showminorgrid": False,
+299     "overwrite": True,
+300 }, input=INPUT, output=OUTPUT, label="plot corrected re/im before calibration")
+301 
+302 recipe.add("cab/casa_plotms", "plot_reim_post", {
+303     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+304     "plotfile": "re_im_post_cal",
+305     "exprange": "all",
+306     "expformat": "png",
+307     "showgui": False,
+308     "xaxis": "real",
+309     "yaxis": "imaginary",
+310     "xdatacolumn": "corrected",
+311     "ydatacolumn": "corrected",
+312     "selectdata": True,
+313     "field": "0408-65,0252-712",
+314     "correlation": "XX,YY",
+315     "iteraxis": "field",
+316     "coloraxis": "scan",
+317     "showmajorgrid": True,
+318     "showminorgrid": False,
+319     "overwrite": True,
+320 }, input=INPUT, output=OUTPUT, label="plot corrected re/im after calibration")
+321 
+322 
+323 STEPS = [
+324 #    "view obs info",
+325 #    "plot subarray ants",
+326 #    "plot subarray uv coverage",
+327 #####"backup original flags",
+328 #    "restore original flags",
+329 #    "flag autocorrelation products",
+330 #    "plot raw ampfreq before flagging",
+331 #    "plot raw ampuvdist before flagging",
+332 #    "autoflag rfi calibrators",
+333 #    "autoflag rfi target",
+334 #    "plot raw ampfreq after flagging",
+335 #    "plot raw ampuvdist after flagging",
+336 #    "plot raw ampphase after flagging",
+337 #    "plot raw amptime after flagging",
+338 #    "clear calibration",
+339 #    "calibrate delays",
+340 #    "plot delays",
+341 #    "set flux model",
+342 #    "calibrate bandpass",
+343 #    "plot bandpass",
+344 #    "calibrate gains",
+345 #    "fluxscale gains",
+346 #    "plot gains",
+347      "apply calibration",
+348      "autoflag rfi calibrators",
+349      "autoflag rfi target",
+350      "plot corrected ampphase after calibration",
+351      "plot corrected re/im before calibration",
+352      "plot corrected re/im after calibration"
+353 ]
 ```
 Inspecting the amplitude / phase and real / imaginary plots gives us an estimation of the residual calibration error. The large spread in phase prior to calibration is substantially reduced and 0 centred. The amplitude of the secondary has been scaled by the fluxscale operation we ran earlier. This is a reasonable first estimation of the flux of the secondary calibrator. 
 
+![AmpPhase posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/amp_phase_post_cal_Field0252-712_2)
+
+![AmpPhase posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_cal_Field0408-65)
+
 A good calibrator source is unresolved source with some flux c. Its visibilities should therefore be centred around c + 0j. As expected the real/imaginary plots goes from being a torus for the uncalibrated products to a ball:
+
+![ReIm prior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/re_im_pre_cal_Field0252-712_2)
+
+![ReIm posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/re_im_post_cal_Field0252-712_2)
+
+![ReIm prior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0408-65)
+
+![ReIm posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_post_cal_Field0408-65)
