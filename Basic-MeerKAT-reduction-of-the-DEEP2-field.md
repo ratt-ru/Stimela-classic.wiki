@@ -34,4 +34,168 @@ Lets start by inspecting the data. We will use the listobs task to inspect what 
  19 recipe.run(STEPS)
 ```
 
+Running this recipe should yield output along the following lines
+```
+CASA 5.4.1-31   -- Common Astronomy Software Applications
 
+Creating a new telemetry file
+Telemetry initialized. Telemetry will send anonymized usage statistics to NRAO.
+You can disable telemetry by setting environment variable with
+export CASA_ENABLE_TELEMETRY=false
+or by adding the following line in your ~/.casarc file:
+EnableTelemetry: False
+2019-08-19 08:59:47     INFO    ::casa  CASA Version 5.4.1-31  
+--> CrashReporter initialized.
+2019-08-19 08:59:51     INFO    listobs::::
+2019-08-19 08:59:51     INFO    listobs::::+    ##########################################
+2019-08-19 08:59:51     INFO    listobs::::+    ##### Begin Task: listobs            #####
+2019-08-19 08:59:51     INFO    listobs::::     listobs(vis="/home/bhugo/msdir/1491291289.1ghz.1.1ghz.4hrs.ms",selectdata=True,spw="",field="",antenna="",
+2019-08-19 08:59:51     INFO    listobs::::+            uvrange="",timerange="",correlation="",scan="",intent="",
+2019-08-19 08:59:51     INFO    listobs::::+            feed="",array="",observation="",verbose=True,listfile="",
+2019-08-19 08:59:51     INFO    listobs::::+            listunfl=False,cachesize=50,overwrite=False)
+2019-08-19 08:59:51     INFO    listobs::ms::summary    ================================================================================
+2019-08-19 08:59:51     INFO    listobs::ms::summary+              MeasurementSet Name:  /home/bhugo/msdir/1491291289.1ghz.1.1ghz.4hrs.ms      MS Version 2
+2019-08-19 08:59:51     INFO    listobs::ms::summary+   ================================================================================
+2019-08-19 08:59:51     INFO    listobs::ms::summary+      Observer: Tom     Project: 20170404-0004  
+2019-08-19 08:59:51     INFO    listobs::ms::summary+   Observation: MeerKAT
+2019-08-19 08:59:52     INFO    listobs::MSMetaData::_computeScanAndSubScanProperties   Computing scan and subscan properties...
+2019-08-19 08:59:52     INFO    listobs::ms::summary    Data records: 190920       Total elapsed time = 14070 seconds
+2019-08-19 08:59:52     INFO    listobs::ms::summary+      Observed from   04-Apr-2017/07:40:34.0   to   04-Apr-2017/11:35:04.0 (UTC)
+2019-08-19 08:59:52     INFO    listobs::ms::summary
+2019-08-19 08:59:52     INFO    listobs::ms::summary+      ObservationID = 0         ArrayID = 0
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     Date        Timerange (UTC)          Scan  FldId FieldName             nRows     SpwIds   Average Interval(s)    ScanIntent
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     04-Apr-2017/07:40:34.0 - 07:45:29.9     2      0 0408-65                   4440  [0]  [7.92] [CALIBRATE_AMPLI,CALIBRATE_BANDPASS,CALIBRATE_FLUX,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 07:45:49.9 - 07:47:45.8     3      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 07:48:01.8 - 07:52:57.7     4      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 07:53:13.7 - 07:55:09.6     5      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 07:55:25.6 - 08:00:25.5     6      2 DEEP_2                    4560  [0]  [7.89] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:00:41.5 - 08:02:37.4     7      1 0252-712                  1800  [0]  [7.7] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:02:53.4 - 08:07:49.3     8      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:08:05.3 - 08:10:01.2     9      1 0252-712                  1800  [0]  [7.72] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:10:17.2 - 08:15:13.1    10      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:15:29.1 - 08:17:29.1    11      1 0252-712                  1800  [0]  [7.96] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:17:45.0 - 08:22:40.9    12      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:22:56.9 - 08:24:52.9    13      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:25:08.9 - 08:30:08.7    14      2 DEEP_2                    4560  [0]  [7.89] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:30:24.7 - 08:32:20.7    15      1 0252-712                  1800  [0]  [7.69] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:32:36.7 - 08:37:32.5    16      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:37:52.5 - 08:39:48.5    17      1 0252-712                  1800  [0]  [7.69] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:40:04.5 - 08:45:00.4    18      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:45:20.3 - 08:47:16.3    19      1 0252-712                  1800  [0]  [7.7] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:47:32.3 - 08:52:28.2    20      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:52:48.2 - 08:54:44.1    21      1 0252-712                  1800  [0]  [7.7] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 08:55:00.1 - 09:00:00.0    22      2 DEEP_2                    4560  [0]  [7.89] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:00:16.0 - 09:02:11.9    23      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:02:31.9 - 09:07:27.8    24      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:07:43.8 - 09:09:43.7    25      1 0252-712                  1800  [0]  [7.96] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:09:59.7 - 09:14:55.6    26      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:15:15.6 - 09:17:11.5    27      1 0252-712                  1800  [0]  [7.7] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:17:31.5 - 09:22:27.4    28      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:22:47.4 - 09:24:43.3    29      1 0252-712                  1800  [0]  [7.7] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:25:03.3 - 09:29:59.2    30      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:30:19.2 - 09:32:15.2    31      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:32:35.1 - 09:37:31.0    32      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:43:38.9 - 09:48:38.7    34      0 0408-65                   4560  [0]  [7.82] [CALIBRATE_AMPLI,CALIBRATE_BANDPASS,CALIBRATE_FLUX,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:48:54.7 - 09:50:50.7    35      1 0252-712                  1800  [0]  [7.72] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:51:10.7 - 09:56:06.5    36      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:56:26.5 - 09:58:22.5    37      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 09:58:42.5 - 10:03:38.4    38      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:03:58.3 - 10:05:54.3    39      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:06:14.3 - 10:11:10.2    40      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:11:30.2 - 10:13:26.1    41      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:13:46.1 - 10:18:42.0    42      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:19:02.0 - 10:21:01.9    43      1 0252-712                  1800  [0]  [7.96] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:21:21.9 - 10:26:17.8    44      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:26:37.8 - 10:28:33.7    45      1 0252-712                  1800  [0]  [7.73] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:28:53.7 - 10:33:49.6    46      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:34:09.6 - 10:36:05.5    47      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:36:25.5 - 10:41:25.4    48      2 DEEP_2                    4560  [0]  [7.89] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:41:45.4 - 10:43:41.3    49      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:44:01.3 - 10:49:01.2    50      2 DEEP_2                    4560  [0]  [7.89] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:49:21.2 - 10:51:17.1    51      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:51:37.1 - 10:56:33.0    52      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:56:53.0 - 10:58:53.0    53      1 0252-712                  1800  [0]  [7.97] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 10:59:12.9 - 11:04:08.8    54      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:04:28.8 - 11:06:24.8    55      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:06:44.8 - 11:11:44.6    56      2 DEEP_2                    4560  [0]  [7.89] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:12:04.6 - 11:14:00.6    57      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:14:20.6 - 11:19:16.4    58      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:19:36.4 - 11:21:32.4    59      1 0252-712                  1800  [0]  [7.7] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:21:56.4 - 11:26:52.2    60      2 DEEP_2                    4440  [0]  [7.99] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:27:12.2 - 11:29:08.2    61      1 0252-712                  1800  [0]  [7.71] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:29:28.2 - 11:34:24.1    62      2 DEEP_2                    4440  [0]  [8] [TARGET]
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                 11:34:48.0 - 11:35:04.0    63      1 0252-712                   240  [0]  [7.95] [CALIBRATE_AMPLI,CALIBRATE_PHASE]
+2019-08-19 08:59:52     INFO    listobs::ms::summary               (nRows = Total number of rows per scan) 
+2019-08-19 08:59:52     INFO    listobs::ms::summary    Fields: 3
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     ID   Code Name                RA               Decl           Epoch   SrcId      nRows
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     0    T    0408-65             04:08:20.380000 -65.45.09.10000 J2000   0           9000
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     1    T    0252-712            02:52:46.150000 -71.04.35.30000 J2000   1          52440
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     2    T    DEEP_2              04:13:26.400000 -80.00.00.00000 J2000   2         129480
+2019-08-19 08:59:52     INFO    listobs::ms::summary    Spectral Windows:  (1 unique spectral windows and 1 unique polarization setups)
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     SpwID  Name   #Chans   Frame   Ch0(MHz)  ChanWid(kHz)  TotBW(kHz) CtrFreq(MHz)  Corrs  
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     0      none     119   TOPO    1000.513       835.938     99476.6   1049.8330   XX  YY
+2019-08-19 08:59:52     INFO    listobs::ms::summary    Sources: 3
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     ID   Name                SpwId 
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     0    0408-65             0     
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     1    0252-712            0     
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     2    DEEP_2              0     
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     NB: No rest frequency information found in SOURCE table.
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     NB: No systemic velocity information found in SOURCE table.
+2019-08-19 08:59:52     INFO    listobs::ms::summary    Antennas: 16:
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     ID   Name  Station   Diam.    Long.         Lat.                Offset from array center (m)                ITRF Geocentric coordinates (m)        
+2019-08-19 08:59:52     INFO    listobs::ms::summary+                                                                        East         North     Elevation               x               y               z
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     0    m000  m000      13.5 m   +021.26.37.7  -30.32.39.3         -9.3315       30.5123      -13.7488  5109224.244081  2006790.329682 -3239100.601853
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     1    m002  m002      13.5 m   +021.26.36.8  -30.32.39.8        -33.1815       13.5672      -13.7541  5109224.943711  2006764.980703 -3239115.192851
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     2    m005  m005      13.5 m   +021.26.34.2  -30.32.41.7       -103.1671      -45.3159      -13.6884  5109222.728014  2006688.920477 -3239165.938258
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     3    m011  m011      13.5 m   +021.26.41.2  -30.32.43.9         82.9436     -114.2856      -12.6212  5109122.918981  2006849.667876 -3239225.879103
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     4    m012  m012      13.5 m   +021.26.43.3  -30.32.44.5        138.9495     -130.4748      -12.3820  5109094.976657  2006898.862921 -3239239.943208
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     5    m018  m018      13.5 m   +021.26.42.0  -30.32.40.5        104.6648       -8.0697      -12.9552  5109164.953297  2006889.515614 -3239134.233344
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     6    m020  m020      13.5 m   +021.26.41.6  -30.32.42.2         95.9433      -61.8458      -12.7533  5109142.866214  2006871.469582 -3239180.649435
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     7    m042  m042      13.5 m   +021.26.24.4  -30.32.47.4       -362.7948     -222.5028      -14.5892  5109233.093012  2006414.063100 -3239318.077690
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     8    m049  m049      13.5 m   +021.24.22.5  -30.32.18.4      -3606.7979      674.9449      -16.6018  5110840.935829  2003560.083385 -3238544.127600
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     9    m057  m057      13.5 m   +021.26.49.1  -30.30.47.0        293.5452     3497.7956      -21.9060  5110746.279858  2007713.657982 -3236109.834690
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     10   m058  m058      13.5 m   +021.28.23.4  -30.31.05.6       2803.9945     2925.0388      -16.3818  5109561.316727  2009946.092403 -3236606.062809
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     11   m059  m059      13.5 m   +021.28.56.5  -30.32.08.0       3685.0434      997.2513       -6.7247  5108335.204937  2010410.628369 -3238271.543744
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     12   m060  m060      13.5 m   +021.28.46.5  -30.33.32.1       3419.1035    -1602.2355       -2.4315  5107206.614034  2009680.714437 -3240512.429428
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     13   m061  m061      13.5 m   +021.26.37.4  -30.33.47.8        -17.5027    -2086.0199       -6.9077  5108231.263887  2006391.531815 -3240926.733858
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     14   m062  m062      13.5 m   +021.25.43.9  -30.33.53.6      -1442.0284    -2265.8985       -6.7546  5108666.756192  2005032.436433 -3241081.698019
+2019-08-19 08:59:52     INFO    listobs::ms::summary+     15   m063  m063      13.5 m   +021.24.29.5  -30.33.32.1      -3421.1962    -1602.0938       -9.4852  5109701.398386  2003312.684080 -3240508.721138
+2019-08-19 08:59:52     INFO    listobs::::     ##### End Task: listobs              #####
+2019-08-19 08:59:52     INFO    listobs::::+    ##########################################
+
+2019-08-19 10:59:55,190 - STIMELA - INFO - Container [get_obsinfo-140643909791904156620517608] has executed successfully
+INFO:STIMELA:Container [get_obsinfo-140643909791904156620517608] has executed successfully
+2019-08-19 10:59:55,191 - STIMELA - INFO - Runtime was 0:00:17.078296.
+INFO:STIMELA:Runtime was 0:00:17.078296.
+2019-08-19 10:59:55,223 - STIMELA - INFO - Container get_obsinfo-140643909791904156620517608 has been stopped.
+INFO:STIMELA:Container get_obsinfo-140643909791904156620517608 has been stopped.
+Running: docker rm get_obsinfo-140643909791904156620517608
+get_obsinfo-140643909791904156620517608
+
+2019-08-19 10:59:56,257 - STIMELA - INFO - Saving pipeline information in .last_meerkat_ar1.5_deep2_reduction.json
+INFO:STIMELA:Saving pipeline information in .last_meerkat_ar1.5_deep2_reduction.json
+2019-08-19 10:59:56,258 - STIMELA - INFO - Recipe executed successfully
+INFO:STIMELA:Recipe executed successfully
+```
+
+Take a moment to peruse this a bit. You will see that there are 3 fields in this observation: 0408-65, 0252-712 and a custom field labelled “DEEP_2”. The logger reports their positions and the scans in which the telescope was tracking them. Note that 0408-65 was marked as a bandpass (primary) calibrator by the observer, 0252-712 was marked as a amplitude and phase (secondary) calibrator and DEEP_2 is the target field. We will get back to how to using these in the calibration section. The logger also displays which antennae, along with the bandwidth of the observation.
+
+To get a better understanding of the layout of the array and the associated uv tracks the 120 possible baselines (excluding autocorrelations) traced out in the measurement coordinate frame during synthesis we take a look at the two tasks: “plotants” and “plotuv”. Keep the “vis” parameter as is but set the “field” parameter to “DEEP_2”. **Notice that we comment out the listobs steps which already ran. We will continue to do this throughout this tutorial.**
+```
+...
+ 15 recipe.add("cab/casa_plotants", "plot_ants", {
+ 16     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 17     "figfile": "deep2_antennas.png"
+ 18 }, input=INPUT, output=OUTPUT, label="plot subarray ants")
+ 19 recipe.add("cab/casa47_plotuv", "plot_uv", {
+ 20     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 21     "field": "DEEP_2",
+ 22     "figfile": "deep2_uvcoverage.png"
+ 23 }, input=INPUT, output=OUTPUT, label="plot subarray uv coverage")
+ 24
+ 25 STEPS = [
+ 26 #    "view obs info",
+ 27     "plot subarray ants",
+ 28     "plot subarray uv coverage"
+ 29 ]
+```
