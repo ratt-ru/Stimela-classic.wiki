@@ -503,9 +503,275 @@ a very bright (preferably unresolved) primary calibrator used to correct the fre
 The bright primary calibrator thus serves a duel purpose of serving as a reference for the desired frequency response of the system, as well as amplitude of the frequency response. During the observation the primary calibrator is observed only a few times, while the (preferably closer) secondary calibrator is observed throughout the observation. The telescope will thus, typically alternate between the target field and the secondary calibrator. One can see this from visualising the observation:
 ![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/azel_fields.png
 )
-![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_time_fields.png)
+![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_time_post_rf_flag)
 
-The star on the plot to the left is the south celestial pole. The tracks indicate the starting and ending positions of the 3 sources, including the sun as reference for the duration of the observation on the day in question. The plot on the right shows that the observation starts with a scan over the bright primary calibrator (0408-65) and then alternates between the secondary calibrator (0252-712) and the target (DEEP_2).
+The star on the plot to the left is the south celestial pole. The tracks indicate the starting and ending positions of the 3 sources, including the sun as reference for the duration of the observation on the day in question. The plot on the bottom shows that the observation starts with a scan over the bright primary calibrator (0408-65) and then alternates between the secondary calibrator (0252-712) and the target (DEEP_2).
+
+![caleqn](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/cal_eqn.png)
 
 For simplicity lets consider that the measurements taken by the telescope only varies with time and frequency, that these variations are separable in time and frequency, and that the variations are largely independent of where the telescope is pointing. The two calibrators are located right at the phase-tracking and pointing centre of the field. This is done so that we can assume that the phase response of the telescope is centred around 0 and the amplitude is centred around some large value, which is well known from the literature. The calibrator may have a small amplitude slope in frequency, but over small observation bands this is not too great a concern. If we therefore plot amplitude vs. phase of the two calibrators we expect, roughly, a ball-like structure. This is not what we see in the raw data.
 
+![AmpPhase 0252 for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_rf_flag_Field0252-712_2)
+![AmpPhase 0408 for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_rf_flag_Field0408-65)
+
+The following steps in the recipe produced these plots (apart from the azimuth elevation plot):
+```
+...
+126 recipe.add("cab/casa_plotms", "plot_ampphase_prior", {
+127     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+128     "plotfile": "amp_phase_post_rf_flag",
+129     "exprange": "all",
+130     "expformat": "png",
+131     "showgui": False,
+132     "xaxis": "phase",
+133     "yaxis": "amplitude",
+134     "ydatacolumn": "data",
+135     "selectdata": True,
+136     "field": "0408-65,0252-712",
+137     "correlation": "XX,YY",
+138     "iteraxis": "field",
+139     "coloraxis": "scan",
+140     "showmajorgrid": True,
+141     "showminorgrid": False,
+142     "overwrite": True,
+143 }, input=INPUT, output=OUTPUT, label="plot raw ampphase after flagging")
+144 recipe.add("cab/casa_plotms", "plot_amptime_post", {
+145     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+146     "plotfile": "amp_time_post_rf_flag",
+147     "expformat": "png",
+148     "showgui": False,
+149     "xaxis": "time",
+150     "yaxis": "amplitude",
+151     "ydatacolumn": "data",
+152     "selectdata": True,
+153     "correlation": "XX,YY",
+154     "coloraxis": "field",
+155     "showmajorgrid": True,
+156     "showminorgrid": False,
+157     "overwrite": True,
+158 }, input=INPUT, output=OUTPUT, label="plot raw amptime after flagging")
+159 
+160 
+161 STEPS = [
+162 #    "view obs info",
+163 #    "plot subarray ants",
+164 #    "plot subarray uv coverage",
+165 #####"backup original flags",
+166 #    "restore original flags",
+167 #    "flag autocorrelation products",
+168 #    "plot raw ampfreq before flagging",
+169 #    "plot raw ampuvdist before flagging",
+170 #    "autoflag rfi calibrators",
+171 #    "autoflag rfi target",
+172 #    "plot raw ampfreq after flagging",
+173 #    "plot raw ampuvdist after flagging",
+174      "plot raw ampphase after flagging",
+175      "plot raw amptime after flagging",
+176 ]
+```
+
+# Delay calibration
+With this dataset the correlator engineers did a fantastic job setting delays by hand. That said there are residual delays (frequency slopes) that we will solve for before doing a bandpass and gain calibration. To do this we use the “gaincal” task in “K-Jones” mode. Throughout we will be using tasks from CASA 4.7, because of a bug in CASA 5. We will start by clearing calibration and adding a model data column, initialized to unity. This is generally a good enough first order assumption for delay (and phase) calibration. However, if you do not know your gain calibrator field that well you should thoroughly inspect any delay and phase solutions before applying them.
+```
+...
+159 recipe.add("cab/casa_clearcal", "clear_calibration",{
+160     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+161     "addmodel": True,
+162 }, input=INPUT, output=OUTPUT, label="clear calibration")
+163 recipe.add("cab/casa47_gaincal", "calibrate_delays", {
+164     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+165     "caltable": '1491291289.K0',
+166     "field": '0408-65,0252-712',
+167     "solint": "32s",
+168     "refant": 'm002',
+169     "gaintype": 'K'
+170 }, input=INPUT, output=OUTPUT, label="calibrate delays")
+171 recipe.add("cab/msutils", "plot_delays", {
+172     "command": "plot_gains",
+173     "ctable": "1491291289.K0:output",
+174     "tabtype": "delay",
+175     "plot_file": "delays.png",
+176     "subplot_scale": 4,
+177     "plot_dpi": 180,
+178 }, input=INPUT, output=OUTPUT, label="plot delays")
+179 
+180 
+181 STEPS = [
+182 #    "view obs info",
+183 #    "plot subarray ants",
+184 #    "plot subarray uv coverage",
+185 #####"backup original flags",
+186 #    "restore original flags",
+187 #    "flag autocorrelation products",
+188 #    "plot raw ampfreq before flagging",
+189 #    "plot raw ampuvdist before flagging",
+190 #    "autoflag rfi calibrators",
+191 #    "autoflag rfi target",
+192 #    "plot raw ampfreq after flagging",
+193 #    "plot raw ampuvdist after flagging",
+194 #    "plot raw ampphase after flagging",
+195 #    "plot raw amptime after flagging",
+196      "clear calibration",
+197      "calibrate delays",
+198      "plot delays",
+199 ]
+```
+This looks very good. Delays should not be more than a few tens of nanoseconds over the entire observation. With the solutions in hand lets continue on to bandpass calibration.
+![Delays for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/delays.png-delay.png)
+
+## Setting the flux reference and doing a bandpass calibration
+A radio telescope, whether it be a large stand-alone antenna or an array of antennae, can be thought of as a thermometer without any scales. We always need a trustworthy standard candle to calibrate the flux scale of the measuring system. For this exercise we will assume that the bandpass calibrator 0408-65 can be described by a log polynomial expansion around a frequency of 1.28GHz. The flux at this frequency is ~17.109 Jy and the 4 coefficients for the expansion are given as a=-1.1108895185342547, b=-0.31867594399324456, c=0.08610034561730988, d=2.602474680067308e-06. This source is not in the standard catalogue of CASA calibrators, so it has to be specified manually as follows. Please be aware that we use this model for demonstration purposes only. It may vary over time and may only be accurate to double digit percentages. Consult facilities like the CSIRO ATCA / NRAO long-term calibrator observation databases **before** reducing your data. Furthermore you must check whether your model is unpolarized prior to calibration. With a linear feed system a very accurate model of the fractional polarization is typically needed if a source is to be used as a flux calibrator.
+```
+...
+179 recipe.add("cab/casa_setjy", "set_flux_model", {
+180     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+181     "field": "0408-65",
+182     "scalebychan": True,
+183     "usescratch": True,
+184     "standard": "manual",
+185     "fluxdensity": [17.109, 0, 0, 0],
+186     "reffreq":  '1.28GHz',
+187     "spix": [-1.1108895185342547, -0.31867594399324456,
+188             0.08610034561730988, 2.602474680067308e-06],
+189 }, input=INPUT, output=OUTPUT, label="set flux model")
+190 
+191 
+192 STEPS = [
+193 #    "view obs info",
+194 #    "plot subarray ants",
+195 #    "plot subarray uv coverage",
+196 #####"backup original flags",
+197 #    "restore original flags",
+198 #    "flag autocorrelation products",
+199 #    "plot raw ampfreq before flagging",
+200 #    "plot raw ampuvdist before flagging",
+201 #    "autoflag rfi calibrators",
+202 #    "autoflag rfi target",
+203 #    "plot raw ampfreq after flagging",
+204 #    "plot raw ampuvdist after flagging",
+205 #    "plot raw ampphase after flagging",
+206 #    "plot raw amptime after flagging",
+207 #    "clear calibration",
+208 #    "calibrate delays",
+209 #    "plot delays",
+210      "set flux model"
+211 ]
+```
+
+The logger should tell you it has successfully predicted the model visibilities and stored it in the header of the Measurement Set. Now that CASA knows what the model for the source looks like we can calibrate the bandpass. This is done using the task “bandpass”. When solving for the frequency-dependent gains CASA averages data along the time axis and solves for a solution per channel. Understandably, we need a very bright source to be able to find solutions per channel, so this is why measurements are averaged along the time axis. We apply the previous delay solutions when solving for the frequency-dependant solutions:
+```
+...
+190 recipe.add("cab/casa47_bandpass", "calibrate_bandpass", {
+191     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+192     "caltable": '1491291289.B0',
+193     "field": '0408-65',
+194     "solint": "inf",
+195     "combine": "scan",
+196     "refant": 'm002',
+197     "gaintable": ["1491291289.K0:output"],
+198     "interp": ["linear"]
+199 }, input=INPUT, output=OUTPUT, label="calibrate bandpass")
+200 recipe.add("cab/msutils", "plot_bandpass", {
+201     "command": "plot_gains",
+202     "ctable": "1491291289.B0:output",
+203     "tabtype": "bandpass",
+204     "plot_file": "bandpass.png",
+205     "subplot_scale": 4,
+206     "plot_dpi": 180,
+207 }, input=INPUT, output=OUTPUT, label="plot bandpass")
+208
+209 
+210 
+211 STEPS = [
+212 #    "view obs info",
+213 #    "plot subarray ants",
+214 #    "plot subarray uv coverage",
+215 #####"backup original flags",
+216 #    "restore original flags",
+217 #    "flag autocorrelation products",
+218 #    "plot raw ampfreq before flagging",
+219 #    "plot raw ampuvdist before flagging",
+220 #    "autoflag rfi calibrators",
+221 #    "autoflag rfi target",
+222 #    "plot raw ampfreq after flagging",
+223 #    "plot raw ampuvdist after flagging",
+224 #    "plot raw ampphase after flagging",
+225 #    "plot raw amptime after flagging",
+226 #    "clear calibration",
+227 #    "calibrate delays",
+228 #    "plot delays",
+229 #    "set flux model",
+230      "calibrate bandpass",
+231      "plot bandpass",
+232 ]
+```
+
+![Bandpass for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/bandpass.png-bandpass-amp.png)
+
+The bandpass gains may not necessarily be close to unity, but they should be bundled together. If the solutions are not smooth or is significantly higher or lower than the rest it could indicate a problem with the antenna or systematics, in which case it may be necessary to flag all baselines associated with the antenna. The gains around 1.09 GHz still look a bit dodgy and may come back to haunt us later on.
+
+## Time-variable gain calibration using the secondary calibrator
+With solutions to correct the frequency response of the interferometer in hand we now solve for time-variable gains using the calibrator closer to the target field. This will give us a first order approximation to systemic and atmospheric variation with time. Since we are aiming to make a map averaging all 4 hours together it is advantageous to remove time-dependant effects. We again use the “gaincal” task, only this time set to “G-Jones” mode. In contrast to solving for the bandpass, CASA now "averages" all channels together, as well as averaging in time. We ask it to compute solutions every 24 seconds and to stop at the edge of each scan. This is necessary because the amplitudes may not be the same between scans of the calibrator due to systemic or atmospheric conditions
+```
+...
+208 recipe.add("cab/casa47_gaincal", "calibrate_gains", {
+209     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+210     "caltable": '1491291289.G0',
+211     "field": '0408-65,0252-712',
+212     "solint": "24s",
+213     "refant": 'm002',
+214     "gaintype": 'G',
+215     "calmode": 'ap',
+216     "gaintable": ["1491291289.K0:output", "1491291289.B0:output"],
+217     "interp": ["linear", "linear"]
+218 }, input=INPUT, output=OUTPUT, label="calibrate gains")
+219 recipe.add("cab/casa_fluxscale", "fluxscale_gains", {
+220     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+221     "caltable": '1491291289.G0:output',
+222     "fluxtable": "1491291289.F0",
+223     "reference": ['0408-65'],
+224     "transfer": ['0252-712'],
+225 }, input=INPUT, output=OUTPUT, label="fluxscale gains")
+226 
+227 recipe.add("cab/msutils", "plot_gains", {
+228     "command": "plot_gains",
+229     "ctable": "1491291289.F0:output",
+230     "tabtype": "gain",
+231     "plot_file": "gains.png",
+232     "subplot_scale": 4,
+233     "plot_dpi": 180,
+234 }, input=INPUT, output=OUTPUT, label="plot gains")
+235 
+236 
+237 STEPS = [
+238 #    "view obs info",
+239 #    "plot subarray ants",
+240 #    "plot subarray uv coverage",
+241 #####"backup original flags",
+242 #    "restore original flags",
+243 #    "flag autocorrelation products",
+244 #    "plot raw ampfreq before flagging",
+245 #    "plot raw ampuvdist before flagging",
+246 #    "autoflag rfi calibrators",
+247 #    "autoflag rfi target",
+248 #    "plot raw ampfreq after flagging",
+249 #    "plot raw ampuvdist after flagging",
+250 #    "plot raw ampphase after flagging",
+251 #    "plot raw amptime after flagging",
+252 #    "clear calibration",
+253 #    "calibrate delays",
+254 #    "plot delays",
+255 #    "set flux model",
+256 #    "calibrate bandpass",
+257 #    "plot bandpass",
+258      "calibrate gains",
+259      "fluxscale gains",
+260      "plot gains"
+261 ]
+```
+The last thing is to scale the solutions. Since we're still using a model for the bandpass calibrator to calibrate the secondary it is necessary to correct for the difference in amplitude of the bandpass and secondary calibrator. This assumes that the sources have roughly the same spectral slopes. To achieve this we run the task fluxscale and output a new table. 
+
+The gains appear to be relatively smooth. Things to watch out for are significant outliers (+/- 0.5 in amplitude relative to the other gains) or steep overall slopes in the solutions. The latter could indicate antenna pointing problems for instance. These are all acceptable:
+
+![Gain amp for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/gains.png-gain-amp.png)
+![Gain phase for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/gains.png-gain-ph.png)
