@@ -901,15 +901,15 @@ Thus far our calibration has worked out as planned - the data is flagged to a re
 ```
 Inspecting the amplitude / phase and real / imaginary plots gives us an estimation of the residual calibration error. The large spread in phase prior to calibration is substantially reduced and 0 centred. The amplitude of the secondary has been scaled by the fluxscale operation we ran earlier. This is a reasonable first estimation of the flux of the secondary calibrator. 
 
-![AmpPhase posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/amp_phase_post_cal_Field0252-712_2.png)
+![AmpPhase posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_cal_Field0252-712_2.png)
 
 ![AmpPhase posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_cal_Field0408-65.png)
 
 A good calibrator source is unresolved source with some flux c. Its visibilities should therefore be centred around c + 0j. As expected the real/imaginary plots goes from being a torus for the uncalibrated products to a ball:
 
-![ReIm prior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/re_im_pre_cal_Field0252-712_2.png)
+![ReIm prior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0252-712_2.png)
 
-![ReIm posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/re_im_post_cal_Field0252-712_2.png)
+![ReIm posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_post_cal_Field0252-712_2.png)
 
 ![ReIm prior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0408-65.png)
 
