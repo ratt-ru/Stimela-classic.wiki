@@ -322,7 +322,7 @@ This dataset is quite small so lets eyeball the data using the visualization tas
  64      "plot raw ampfreq before flagging"
  65 ]
 ```
-![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_freq_prior_rf_flag_CorrYY_2)
+![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_freq_prior_rf_flag_CorrYY_2.png)
 
 The primary calibrator is the one in black, the secondary calibrator is the one in magenta and the target field is in orange – it may be different on your viewer, but the amplitudes should make it easy to identify them.
 
@@ -358,7 +358,7 @@ There is clearly some problems here. The spikes around 1.09 GHz are clearly outl
  82      "plot raw ampuvdist before flagging",
  83 ]
 ```
-![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_uvdist_prior_rf_flag_CorrYY_2)
+![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_uvdist_prior_rf_flag_CorrYY_2.png)
 
 This is normal for a RF source out in the sidelobes of the instrument. Just as with any other radio source, the interfering source is subject to the fringe rate of the observing interferometer; a long baseline interferometer
 washes out most of the interference, whereas the interference remains largely visible on short spacings. We 
@@ -492,7 +492,7 @@ Then add the following flagging and plotting tasks to the recipe to get an idea 
 140     "plot raw ampuvdist after flagging",
 141 ]
 ```
-![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_freq_post_rf_flag_CorrYY_2)
+![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_freq_post_rf_flag_CorrYY_2.png)
 
 This is not perfect, but a significant portion of interference on the secondary calibrator has been flagged and there should be enough data remaining to calibrate this dataset. Next we will move on to transfer calibration of our dataset.
 # Calibration
@@ -503,7 +503,7 @@ a very bright (preferably unresolved) primary calibrator used to correct the fre
 The bright primary calibrator thus serves a duel purpose of serving as a reference for the desired frequency response of the system, as well as amplitude of the frequency response. During the observation the primary calibrator is observed only a few times, while the (preferably closer) secondary calibrator is observed throughout the observation. The telescope will thus, typically alternate between the target field and the secondary calibrator. One can see this from visualising the observation:
 ![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/azel_fields.png
 )
-![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_time_post_rf_flag)
+![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_time_post_rf_flag.png)
 
 The star on the plot to the left is the south celestial pole. The tracks indicate the starting and ending positions of the 3 sources, including the sun as reference for the duration of the observation on the day in question. The plot on the bottom shows that the observation starts with a scan over the bright primary calibrator (0408-65) and then alternates between the secondary calibrator (0252-712) and the target (DEEP_2).
 
@@ -511,8 +511,8 @@ The star on the plot to the left is the south celestial pole. The tracks indicat
 
 For simplicity lets consider that the measurements taken by the telescope only varies with time and frequency, that these variations are separable in time and frequency, and that the variations are largely independent of where the telescope is pointing. The two calibrators are located right at the phase-tracking and pointing centre of the field. This is done so that we can assume that the phase response of the telescope is centred around 0 and the amplitude is centred around some large value, which is well known from the literature. The calibrator may have a small amplitude slope in frequency, but over small observation bands this is not too great a concern. If we therefore plot amplitude vs. phase of the two calibrators we expect, roughly, a ball-like structure. This is not what we see in the raw data.
 
-![AmpPhase 0252 for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_rf_flag_Field0252-712_2)
-![AmpPhase 0408 for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_rf_flag_Field0408-65)
+![AmpPhase 0252 for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_rf_flag_Field0252-712_2.png)
+![AmpPhase 0408 for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_rf_flag_Field0408-65.png)
 
 The following steps in the recipe produced these plots (apart from the azimuth elevation plot):
 ```
@@ -901,16 +901,82 @@ Thus far our calibration has worked out as planned - the data is flagged to a re
 ```
 Inspecting the amplitude / phase and real / imaginary plots gives us an estimation of the residual calibration error. The large spread in phase prior to calibration is substantially reduced and 0 centred. The amplitude of the secondary has been scaled by the fluxscale operation we ran earlier. This is a reasonable first estimation of the flux of the secondary calibrator. 
 
-![AmpPhase posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/amp_phase_post_cal_Field0252-712_2)
+![AmpPhase posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_cal_Field0252-712_2.png)
 
-![AmpPhase posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_cal_Field0408-65)
+![AmpPhase posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_phase_post_cal_Field0408-65.png)
 
 A good calibrator source is unresolved source with some flux c. Its visibilities should therefore be centred around c + 0j. As expected the real/imaginary plots goes from being a torus for the uncalibrated products to a ball:
 
-![ReIm prior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/re_im_pre_cal_Field0252-712_2)
+![ReIm prior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0252-712_2.png)
 
-![ReIm posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/imgs/deep2_tut/re_im_post_cal_Field0252-712_2)
+![ReIm posterior for 0252 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_post_cal_Field0252-712_2.png)
 
-![ReIm prior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0408-65)
+![ReIm prior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_pre_cal_Field0408-65.png)
 
-![ReIm posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_post_cal_Field0408-65)
+![ReIm posterior for 0408 obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/re_im_post_cal_Field0408-65.png)
+
+# Imaging
+For imaging we will invert the measurements taken of the target field using the Fast Fourier Transform. There exists an approximate Fourier relation between the measurements taken by an interferometer and the brightness distribution being observed. This yields an image of the brightness distribution convolved with the response of the interferometer. 
+We will use the *WSClean* task to image and deconvolve the DEEP_2 field.
+
+MeerKAT has 8km baselines. One of the most important relations in imaging is the critical sampling criterion (see chapter 5 of the [Rhodes Radio Astronomy Techniques and Technologies eBook](https://github.com/ratt-ru/fundamentals_of_interferometry))
+
+![sampling criterion](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/sampling_criterion.png)
+
+For MeerKAT we can use values around 1.653arcsec. This will place a few pixels across the PSF response of the interferometer for any frequency in L-Band. At 1GHz the first null of the antenna response is just under 2 degrees. This will set the limit of our field of view (nothing prevents you from imaging out into the first sidelobe and beyond, but it becomes more expensive computationally and memory-wise to do so – in this regime directional dependent calibration artefacts starts dominating the image as well). 
+
+The array is currently dominated by short baselines we should down weigh the core of the telescope so that the spatial frequencies enjoy “more uniform” sampling. For this we use uniform (visibility weighted by the neighbourhood sample count) weighting. This is the default for this imaging software. Lets deconvolve the image deeply by setting the number of clean components to 20000. 
+
+We will be making a widefield image because the measurements will not all lie on the same plane. Take note that this is true for any array with non-East-West baselines, even if the array layout itself is perfectly flat!  Take care to peruse these parameters, since the imaging job will take slightly longer to run. 
+```
+...
+321 
+322 recipe.add("cab/wsclean", "image_1gc_target", {
+323     "msname": "1491291289.1ghz.1.1ghz.4hrs.ms",
+324     "datacolumn": "CORRECTED_DATA",
+325     "join-channels": True,
+326     "channels-out": 7,
+327     "size": [4096, 4096],
+328     "scale": "1.653asec",
+329     "mgain": 0.8,
+330     "gain": 0.1,
+331     "niter": 20000,
+332     "name": "DEEP2_1GC",
+333     "field": 2,
+334 }, input=INPUT, output=OUTPUT, label="image target after transfer calibration") 
+335 
+336 STEPS = [
+337 #    "view obs info",
+338 #    "plot subarray ants",
+339 #    "plot subarray uv coverage",
+340 #####"backup original flags",
+341 #    "restore original flags",
+342 #    "flag autocorrelation products",
+343 #    "plot raw ampfreq before flagging",
+344 #    "plot raw ampuvdist before flagging",
+345 #    "autoflag rfi calibrators",
+346 #    "autoflag rfi target",
+347 #    "plot raw ampfreq after flagging",
+348 #    "plot raw ampuvdist after flagging",
+349 #    "plot raw ampphase after flagging",
+350 #    "plot raw amptime after flagging",
+351 #    "clear calibration",
+352 #    "calibrate delays",
+353 #    "plot delays",
+354 #    "set flux model",
+355 #    "calibrate bandpass",
+356 #    "plot bandpass",
+357 #    "calibrate gains",
+358 #    "fluxscale gains",
+359 #    "plot gains",
+360 #    "apply calibration",
+361 #    "autoflag rfi calibrators",
+362 #    "autoflag rfi target",
+363 #    "plot corrected ampphase after calibration",
+364 #    "plot corrected re/im before calibration",
+365 #    "plot corrected re/im after calibration",
+366      "image target after transfer calibration"
+367 ]
+```
+
+![deep2 1gc](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/crosscalibrated_deep2.png)
