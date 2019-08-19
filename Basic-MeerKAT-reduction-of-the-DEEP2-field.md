@@ -199,6 +199,8 @@ To get a better understanding of the layout of the array and the associated uv t
  28     "plot subarray uv coverage"
  29 ]
 ```
+![16 antenna layout for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/deep2_antennas.png)
+![DEEP2 uv coverage for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/deep2_uvcoverage_fld2.png)
 # Backing up / restoring original flags
 Working with the measurement set format typically involves in place calibration and flagging procedures. Hence the FLAG column is likely the easiest column to mess up in an interactive run. To ensure that we can always go back to raw data we will create a flag set called "legacy". The backup step needs to be run once and then commented out of the steps in subsequent runs. You can always restore the flags to their pristine version by running ```restore original flags```.
 ```
@@ -320,6 +322,8 @@ This dataset is quite small so lets eyeball the data using the visualization tas
  64      "plot raw ampfreq before flagging"
  65 ]
 ```
+![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_freq_prior_rf_flag_CorrYY_2)
+
 The primary calibrator is the one in black, the secondary calibrator is the one in magenta and the target field is in orange – it may be different on your viewer, but the amplitudes should make it easy to identify them.
 
 There is clearly some problems here. The spikes around 1.09 GHz are clearly outliers which we should remove before attempting calibration and imaging. We can investigate this a bit further by swapping plotting amplitude vs. time and uv-dist. We expect the the latter to be flat across all uv distances for a calibrator source (not necessarily for a target field). Take a moment to contemplate why this is the case. We see that the frequency selection contains  RFI that is particularly visible on the shortest baselines:
@@ -354,9 +358,11 @@ There is clearly some problems here. The spikes around 1.09 GHz are clearly outl
  82      "plot raw ampuvdist before flagging",
  83 ]
 ```
+![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_uvdist_prior_rf_flag_CorrYY_2)
+
 This is normal for a RF source out in the sidelobes of the instrument. Just as with any other radio source, the interfering source is subject to the fringe rate of the observing interferometer; a long baseline interferometer
 washes out most of the interference, whereas the interference remains largely visible on short spacings. We 
-will use the SARAO autoflagger, *Tricolour* to flag out this RF interference. We will flag the calibrators based on their total quadrature power because we know apriori that the field is dominated by a source at phase centre. The target will be flagged based on total polarized power since we do not know if there are strong on-axis sources that may appear to resemble RFI fringes. As this bandwidth is already reasonably clean by any measure let us set higher sigma thresholds for the autoflagger. Copy the following to a stragegy file called ```high_tol.yaml``` in your pipeline folder:
+will use the SARAO autoflagger, *Tricolour* to flag out this RF interference. We will flag the calibrators based on their total quadrature power because we know apriori that the field is dominated by a source at phase centre. The target will be flagged based on total polarized power since we do not know if there are strong on-axis sources that may appear to resemble RFI fringes. As this bandwidth is already reasonably clean by any measure let us set higher sigma thresholds for the autoflagger. Copy the following to a stragegy file called ```high_tol.yaml``` in your pipeline **input** folder:
 ```
 
 # List of strategies to apply in order
@@ -486,4 +492,20 @@ Then add the following flagging and plotting tasks to the recipe to get an idea 
 140     "plot raw ampuvdist after flagging",
 141 ]
 ```
-This is not perfect, but a significant portion of interference on the secondary calibrator has been flagged and there should be enough data remaining to calibrate this dataset.
+![amp v freq for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_freq_post_rf_flag_CorrYY_2)
+
+This is not perfect, but a significant portion of interference on the secondary calibrator has been flagged and there should be enough data remaining to calibrate this dataset. Next we will move on to transfer calibration of our dataset.
+# Calibration
+## Introduction
+Generally speaking, when we do observations for the purposes of imaging we observe two calibrators:
+a very bright (preferably unresolved) primary calibrator used to correct the frequency response of the interferometer and a secondary (or “gain”) calibrator to very roughly track atmospheric changes with time. This is called first generation calibration. It is important to realise that an interferometer cannot measure the average sky temperature since the autocorrelations should be excluded from imaging. Take a moment to convince yourself why? 
+
+The bright primary calibrator thus serves a duel purpose of serving as a reference for the desired frequency response of the system, as well as amplitude of the frequency response. During the observation the primary calibrator is observed only a few times, while the (preferably closer) secondary calibrator is observed throughout the observation. The telescope will thus, typically alternate between the target field and the secondary calibrator. One can see this from visualising the observation:
+![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/azel_fields.png
+)
+![AzEl for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/amp_time_fields.png)
+
+The star on the plot to the left is the south celestial pole. The tracks indicate the starting and ending positions of the 3 sources, including the sun as reference for the duration of the observation on the day in question. The plot on the right shows that the observation starts with a scan over the bright primary calibrator (0408-65) and then alternates between the secondary calibrator (0252-712) and the target (DEEP_2).
+
+For simplicity lets consider that the measurements taken by the telescope only varies with time and frequency, that these variations are separable in time and frequency, and that the variations are largely independent of where the telescope is pointing. The two calibrators are located right at the phase-tracking and pointing centre of the field. This is done so that we can assume that the phase response of the telescope is centred around 0 and the amplitude is centred around some large value, which is well known from the literature. The calibrator may have a small amplitude slope in frequency, but over small observation bands this is not too great a concern. If we therefore plot amplitude vs. phase of the two calibrators we expect, roughly, a ball-like structure. This is not what we see in the raw data.
+
