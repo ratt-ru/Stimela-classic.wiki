@@ -775,3 +775,14 @@ The gains appear to be relatively smooth. Things to watch out for are significan
 
 ![Gain amp for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/gains.png-gain-amp.png)
 ![Gain phase for obs 1491291289](https://github.com/SpheMakh/Stimela/wiki/imgs/deep2_tut/gains.png-gain-ph.png)
+
+## Gain application and calibration quality checks
+Thus far our calibration has worked out as planned - the data is flagged to a reasonable extent and all of the calibration solutions are relatively smooth in time and frequency. Before cracking the bubbly and calling it a day we should check the quality of our calibration by inspecting the corrected data. Go ahead and apply the calibration solutions and by doing so, transfer the solutions onto the target field:
+```
+...
+
+
+```
+Inspecting the amplitude / phase and real / imaginary plots gives us an estimation of the residual calibration error. The large spread in phase prior to calibration is substantially reduced and 0 centred. The amplitude of the secondary has been scaled by the fluxscale operation we ran earlier. This is a reasonable first estimation of the flux of the secondary calibrator. 
+
+A good calibrator source is unresolved source with some flux c. Its visibilities should therefore be centred around c + 0j. As expected the real/imaginary plots goes from being a torus for the uncalibrated products to a ball:
