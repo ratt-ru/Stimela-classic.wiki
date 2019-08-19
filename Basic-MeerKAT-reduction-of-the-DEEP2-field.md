@@ -290,3 +290,200 @@ The log should look something like the following:
 ```
 
 This dataset is quite small so lets eyeball the data using the visualization task “plotms” to see if we can spot problems. Lets plot the raw amplitudes of the visibilities as a function of frequency and colourise by field to get a first glance of any issues:
+```
+...
+ 39 recipe.add("cab/casa_plotms", "plot_ampfreq_prior", {
+ 40     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 41     "plotfile": "amp_freq_prior_rf_flag",
+ 42     "exprange": "all",
+ 43     "expformat": "png",
+ 44     "showgui": False,
+ 45     "xaxis": "frequency",
+ 46     "yaxis": "amplitude",
+ 47     "ydatacolumn": "data",
+ 48     "selectdata": True,
+ 49     "correlation": "XX,YY",
+ 50     "iteraxis": "corr",
+ 51     "coloraxis": "field",
+ 52     "showmajorgrid": True,
+ 53     "showminorgrid": False,
+ 54     "overwrite": True,
+ 55 }, input=INPUT, output=OUTPUT, label="plot raw ampfreq before flagging")
+ 56
+ 57 STEPS = [
+ 58 #    "view obs info",
+ 59 #    "plot subarray ants",
+ 60 #    "plot subarray uv coverage",
+ 61 #####"backup original flags",
+ 62 #    "restore original flags",
+ 63 #    "flag autocorrelation products",
+ 64      "plot raw ampfreq before flagging"
+ 65 ]
+```
+The primary calibrator is the one in black, the secondary calibrator is the one in magenta and the target field is in orange – it may be different on your viewer, but the amplitudes should make it easy to identify them.
+
+There is clearly some problems here. The spikes around 1.09 GHz are clearly outliers which we should remove before attempting calibration and imaging. We can investigate this a bit further by swapping plotting amplitude vs. time and uv-dist. We expect the the latter to be flat across all uv distances for a calibrator source (not necessarily for a target field). Take a moment to contemplate why this is the case. We see that the frequency selection contains  RFI that is particularly visible on the shortest baselines:
+```
+...
+ 56 recipe.add("cab/casa_plotms", "plot_ampuvdist_prior", {
+ 57     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 58     "plotfile": "amp_uvdist_prior_rf_flag",
+ 59     "exprange": "all",
+ 60     "expformat": "png",
+ 61     "showgui": False,
+ 62     "xaxis": "uvdist",
+ 63     "yaxis": "amplitude",
+ 64     "ydatacolumn": "data",
+ 65     "selectdata": True,
+ 66     "correlation": "XX,YY",
+ 67     "iteraxis": "corr",
+ 68     "coloraxis": "field",
+ 69     "showmajorgrid": True,
+ 70     "showminorgrid": False,
+ 71     "overwrite": True,
+ 72 }, input=INPUT, output=OUTPUT, label="plot raw ampuvdist before flagging")
+ 73
+ 74 STEPS = [
+ 75 #    "view obs info",
+ 76 #    "plot subarray ants",
+ 77 #    "plot subarray uv coverage",
+ 78 #####"backup original flags",
+ 79 #    "restore original flags",
+ 80 #    "flag autocorrelation products",
+ 81 #    "plot raw ampfreq before flagging",
+ 82      "plot raw ampuvdist before flagging",
+ 83 ]
+```
+This is normal for a RF source out in the sidelobes of the instrument. Just as with any other radio source, the interfering source is subject to the fringe rate of the observing interferometer; a long baseline interferometer
+washes out most of the interference, whereas the interference remains largely visible on short spacings. We 
+will use the SARAO autoflagger, *Tricolour* to flag out this RF interference. We will flag the calibrators based on their total quadrature power because we know apriori that the field is dominated by a source at phase centre. The target will be flagged based on total polarized power since we do not know if there are strong on-axis sources that may appear to resemble RFI fringes. As this bandwidth is already reasonably clean by any measure let us set higher sigma thresholds for the autoflagger. Copy the following to a stragegy file called ```high_tol.yaml``` in your pipeline folder:
+```
+
+# List of strategies to apply in order
+strategies:
+    # only enable me if you really want to start from scratch
+    # -
+    #   name: reset_flags:
+    #   task: unflag
+    -
+        name: nan_dropouts_flag
+        task: flag_nans_zeros
+    -
+        name: background_static_mask
+        task: apply_static_mask
+        kwargs:
+            accumulation_mode: "or"
+            uvrange: ""
+    -
+        name: background_flags
+        task: sum_threshold
+        kwargs:
+            outlier_nsigma: 15
+            windows_time: [1, 2, 4, 8]
+            windows_freq: [1, 2, 4, 8]
+            background_reject: 2.0
+            background_iterations: 5
+            spike_width_time: 12.5
+            spike_width_freq: 10.0
+            time_extend: 3
+            freq_extend: 3
+            freq_chunks: 10
+            average_freq: 1
+            flag_all_time_frac: 0.6
+            flag_all_freq_frac: 0.8
+            rho: 1.3
+            num_major_iterations: 4
+    -
+        name: residual_flag_initial
+        task: uvcontsub_flagger
+        kwargs:
+            major_cycles: 10
+            or_original_from_cycle: 1
+            taylor_degrees: 25
+            sigma: 15.0
+    # flags are discarded at this point since we or from cycle 1
+    # reflag nans and zeros
+    -
+        name: nan_dropouts_reflag
+        task: flag_nans_zeros
+    -
+        name: flag_autos
+        task: flag_autos
+    -
+        name: combine_with_input_flags
+        task: combine_with_input_flags
+```
+Then add the following flagging and plotting tasks to the recipe to get an idea of the posterior RF properties of the three fields:
+```
+...
+ 73 recipe.add('cab/tricolour', "autoflag_rfi",
+ 74 {
+ 75         "ms"                  : "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 76         "data-column"         : "DATA",
+ 77         "window-backend"      : 'numpy',
+ 78         "flagging-strategy"   : "total_power",
+ 79         "field-names"         : "0408-65,0252-712",
+ 80         "config"              : "high_tol.yaml"
+ 81 },
+ 82 input=INPUT, output=OUTPUT, label="autoflag rfi calibrators")
+ 83 recipe.add('cab/tricolour', "autoflag_rfi",
+ 84 {
+ 85         "ms"                  : "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 86         "data-column"         : "DATA",
+ 87         "window-backend"      : 'numpy',
+ 88         "flagging-strategy"   : "polarisation",
+ 89         "field-names"         : "DEEP_2"
+ 90 },
+ 91 input=INPUT, output=OUTPUT, label="autoflag rfi target")
+ 92 recipe.add("cab/casa_plotms", "plot_ampfreq_post", {
+ 93     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+ 94     "plotfile": "amp_freq_post_rf_flag",
+ 95     "exprange": "all",
+ 96     "expformat": "png",
+ 97     "showgui": False,
+ 98     "xaxis": "frequency",
+ 99     "yaxis": "amplitude",
+100     "ydatacolumn": "data",
+101     "selectdata": True,
+102     "correlation": "XX,YY",
+103     "iteraxis": "corr",
+104     "coloraxis": "field",
+105     "showmajorgrid": True,
+106     "showminorgrid": False,
+107     "overwrite": True,
+108 }, input=INPUT, output=OUTPUT, label="plot raw ampfreq after flagging")
+109 recipe.add("cab/casa_plotms", "plot_ampuvdist_post", {
+110     "vis": "1491291289.1ghz.1.1ghz.4hrs.ms",
+111     "plotfile": "amp_uvdist_post_rf_flag",
+112     "exprange": "all",
+113     "expformat": "png",
+114     "showgui": False,
+115     "xaxis": "uvdist",
+116     "yaxis": "amplitude",
+117     "ydatacolumn": "data",
+118     "selectdata": True,
+119     "correlation": "XX,YY",
+120     "iteraxis": "corr",
+121     "coloraxis": "field",
+122     "showmajorgrid": True,
+123     "showminorgrid": False,
+124     "overwrite": True,
+125 }, input=INPUT, output=OUTPUT, label="plot raw ampuvdist after flagging")
+126
+127
+128 STEPS = [
+129 #    "view obs info",
+130 #    "plot subarray ants",
+131 #    "plot subarray uv coverage",
+132 #####"backup original flags",
+133 #    "restore original flags",
+134 #    "flag autocorrelation products",
+135 #    "plot raw ampfreq before flagging",
+136 #    "plot raw ampuvdist before flagging",
+137     "autoflag rfi calibrators",
+138     "autoflag rfi target",
+139     "plot raw ampfreq after flagging",
+140     "plot raw ampuvdist after flagging",
+141 ]
+```
+This is not perfect, but a significant portion of interference on the secondary calibrator has been flagged and there should be enough data remaining to calibrate this dataset.
