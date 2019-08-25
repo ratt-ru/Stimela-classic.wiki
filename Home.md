@@ -1,6 +1,7 @@
 ## Overview
 
 *Stimela* (the IsiZulu word for a train) is a platform independent radio interferometry scripting framework based on Python and the containerization technologies that now comes standard with all major Linux distributions. We currently support the following containerization platforms:
+* [Podman](https://github.com/containers/libpod/blob/master/install.md)
 * [Docker](www.docker.info) 
 * [Singularity](https://sylabs.io/docs/#singularity)
 * [uDocker](https://indigo-dc.gitbooks.io/udocker/content/)
