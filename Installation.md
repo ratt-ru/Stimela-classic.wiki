@@ -30,9 +30,10 @@ $ source bin/activate
 $ pip install stimela
 ```
 
-Please note that stimela container images are about 40Gb in size, so we do not recommend pulling all of them. You can pull images for specific cabs by running `stimela pull --cab-base <name of cab>`, e.g, `stimela pull --cab-base wsclean`. Alternatively, you can skip (**recommended**) the `pull` step altogether and the images needed for your recipe will be pulled at runtime on the first run.
+Please note that stimela base images are about 40Gb in size, so we do not recommend pulling all of them. You can pull images for specific cabs by running `stimela pull --cab-base <name of cab>`, e.g, `stimela pull --cab-base wsclean`. Alternatively, you can skip (**recommended**) the `pull` step altogether and the images needed for your recipe will be pulled at runtime on the first run.
 
 
+## Pulling base images (not recommended)
 ### **(For uDocker support)**: Step 2: Pull base images
 ```
 $ stimela pull
