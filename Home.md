@@ -15,7 +15,7 @@ The primary aims of *Stimela* is to provide the following services to the Radio 
 Another great benefit to this deployment model is that the production environment is fixed. We firmly believe in reproducibility of scientific results. This almost always includes the black box software products that were used to do preprocessing, calibration and analysis. The versions of the interfaced software products is fixed for a particular release version of *Stimela*.  This means you can roll back and forward with ease and ensures that your production environment is always verbatim with that used for your original reduction work.
 
 ## Architecture
-*Stimela* is centred around two sets of images, i) base images, which have the required software tools installed in them, and ii) very light weight executor images (a.k.a cab images) based on the base images, these perform radio interferometry related tasks like imaging, data synthesis, and calibration. The base images can either be built locally (on the host machine) or pulled from Docker hub, and the executor mages are built locally.
+*Stimela* is centred around two sets of images, i) base images, which have the required software tools installed in them, and ii) very light weight executor images (a.k.a cab images) based on the base images, these perform radio interferometry related tasks like imaging, data synthesis, and calibration. The base images can either be built locally (on the host machine) or pulled from Docker hub, and the executor images are built locally.
 
 ### Base images
 
