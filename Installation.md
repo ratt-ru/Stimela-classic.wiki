@@ -9,7 +9,7 @@ And any of the following technologies:
 ### **Step 1**: Install stimela
 For the latest release
 ```
-$ pip install stimela
+$ pip install "stimela<=1.9.9"
 ```
 
 or, the development version (not recommended)
